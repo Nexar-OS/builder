@@ -8,6 +8,13 @@ if TYPE_CHECKING:
     from .recipe import BuildRecipe, BuildRole
     from .registry import RecipeRegistry
 
+# Recipes that are already provided by the build machine
+# and should never be built as host.
+_STRICTLY_NATIVE_RECIPES = (
+    "kernel",
+    "glibc"
+)
+
 @dataclass
 class Dependencies:
     """
@@ -278,6 +285,13 @@ class DependencyGraph():
             if (
                 self.kind is DependencyKind.HOST
                 and dependency_key == key
+            ):
+                continue
+                
+            # Some recipes should never be built as host.
+            if (
+                dependency_key.role.name == "HOST"
+                and dependency_key.name in _STRICTLY_NATIVE_RECIPES
             ):
                 continue
 

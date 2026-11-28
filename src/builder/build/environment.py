@@ -298,6 +298,7 @@ class Environment:
             _library_dirs(prefix, ctx.build_machine.triple)
         )
 
+        variables["LD_LIBRARY_PATH"] = host_rpath
         variables["LDFLAGS"] = f"-Wl,-rpath,{host_rpath}"
 
         return cls(

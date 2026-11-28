@@ -105,8 +105,14 @@ class Meson(BuildSystem):
             str(toolchain.meson),
             "setup", str(build_dir), str(source_dir / self.source_subdir),
             *args,
-            "--prefer-static",
         ]
+
+        # Cross compilation should always prefer static linking
+        if recipe.build_role not in (
+            BuildRole.HOST,
+            BuildRole.TOOLCHAIN
+        ) and not isinstance(toolchain, NativeToolchain):
+            cmd.append("--prefer-static")
 
         if not (recipe.build_role in (BuildRole.HOST, BuildRole.TOOLCHAIN) or isinstance(toolchain, NativeToolchain)):
             assert self.cross_file, "No cross file found!"
@@ -117,7 +123,6 @@ class Meson(BuildSystem):
                 "--native-file",
                 str(self.native_file),
             ]
-        
             
 
         # Invoke setup

@@ -300,9 +300,10 @@ class Environment:
     
     @classmethod
     def target(cls,
-               toolchain: "Toolchain",
+               ctx: "BuildContext",
                *,
-               inherit: bool = True) -> "Environment":
+               inherit: bool = True,
+               toolchain: "Toolchain | None" = None) -> "Environment":
         """Construct an environment for cross-compilation.
 
         The compiler and sysroot come from the supplied toolcahin.
@@ -310,14 +311,67 @@ class Environment:
         the toolchain's sysroot.
         
         Args:
-            toolchain (Toolchain): Toolchain used for cc.
+            ctx (BuildContext): The build context of which to use the toolchain of.
             inherit (bool, optional): Whether to inherit the caller's general environment. Defaults to True.
+            toolchain (Toolchain | None): An optional toolchain-overwrite to use for cc.
         """
-        return cls.from_toolchain(
+
+        toolchain = toolchain or ctx.toolchain
+
+        env = cls.from_toolchain(
             toolchain=toolchain,
             profile=EnvironmentProfile.TARGET,
             inherit=inherit,
-            target=True,
+        )
+        variables = env.as_dict()
+
+        # Native build tools may be launched by a target build system
+        # (e.g. KBuild). These are explicit host-sided tools.
+        host_tools = {
+            "HOSTCC": "gcc",
+            "HOSTCXX": "g++",
+            "HOSTAR": "ar",
+            "HOSTAS": "as",
+            "HOSTLD": "ld",
+            "HOSTNM": "nm",
+            "HOSTRANLIB": "ranlib",
+            "HOSTSTRIP": "strip",
+            "HOSTOBJCOPY": "objcopy",
+            "HOSTOBJDUMP": "objdump",
+            "HOSTREADELF": "readelf",
+            "CC_FOR_BUILD": "gcc",
+            "CXX_FOR_BUILD": "g++",
+        }
+
+        variables.update({
+            variable: _native_tool(tool)
+            for variable, tool in host_tools.items()
+        })
+
+        variables["HOSTPKG_CONFIG"] = _host_pkg_config(ctx)
+
+        # Set PKG_CONFIG env.
+        variables["PKG_CONFIG_SYSROOT_DIR"] = str(toolchain.sysroot.resolve())
+        variables["PKG_CONFIG_LIBDIR"] = str(toolchain.pkg_config_libdir)
+        variables["PKG_CONFIG_PATH"] = ""
+
+        # Make staged host utilities discoverable.
+        host_bin = (ctx.toolchain_host_tools / "usr" / "bin").resolve()
+        current_path = variables.get("PATH", "")
+        path_entries = [
+            e
+            for e in current_path.split(os.pathsep)
+            if e
+        ]
+
+        if str(host_bin) not in path_entries:
+            path_entries.append(str(host_bin))
+        
+        variables["PATH"] = os.pathsep.join(path_entries)
+
+        return cls(
+            profile=EnvironmentProfile.TARGET,
+            variables=variables,
         )
 
     @classmethod
@@ -326,8 +380,7 @@ class Environment:
         toolchain: "Toolchain",
         *,
         profile: EnvironmentProfile,
-        inherit: bool = True,
-        target: bool = False
+        inherit: bool = True
     ) -> "Environment":
         """Construct an environment from an existing toolchain.
 
@@ -338,7 +391,6 @@ class Environment:
             toolchain (Toolchain): Toolchain providing paths, flags and binaries.
             profile (EnvironmentProfile): Purpose associated with this environment.
             inherit (bool, optional): Whether to inherit the caller's general environment. Defaults to True.
-            target (bool, optional): Whether to configure target-specific pkg-config isolation. (For cross-target environments.)
         """
 
         variables = os.environ.copy() if inherit else {}
@@ -358,11 +410,6 @@ class Environment:
         
         # Apply the toolchain's configured environment first.
         variables.update(toolchain.env)
-
-        if target:
-            variables["PKG_CONFIG_SYSROOT_DIR"] = str(toolchain.sysroot)
-            variables["PKG_CONFIG_LIBDIR"] = toolchain.pkg_config_libdir
-            variables["PKG_CONFIG_PATH"] = ""
 
         return cls(
             profile=profile,
@@ -392,38 +439,16 @@ class Environment:
                 return cls.native(inherit=inherit)
             
             case EnvironmentProfile.HOST_TOOLS:
-                return cls.host_tools(ctx, inherit=inherit)
-
-            case EnvironmentProfile.TARGET:
-                environment = cls.target(
-                    toolchain=ctx.toolchain,
+                return cls.host_tools(
+                    ctx=ctx,
                     inherit=inherit
                 )
-                host = cls.host_tools(ctx, inherit=inherit)
 
-                # Native build tools may be launched by a target build system
-                # (e.g. KBuild). These are explicit host-sided tools; they do not
-                # change the target compiler setup.
-                return environment.derive(overrides={
-                    "HOSTCC": _native_tool("gcc"),
-                    "HOSTCXX": _native_tool("g++"),
-                    "HOSTAR": _native_tool("ar"),
-                    "HOSTAS": _native_tool("as"),
-                    "HOSTLD": _native_tool("ld"),
-                    "HOSTNM": _native_tool("nm"),
-                    "HOSTRANLIB": _native_tool("ranlib"),
-                    "HOSTSTRIP": _native_tool("strip"),
-                    "HOSTOBJCOPY": _native_tool("objcopy"),
-                    "HOSTOBJDUMP": _native_tool("objdump"),
-                    "HOSTREADELF": _native_tool("readelf"),
-                    "CC_FOR_BUILD": _native_tool("gcc"),
-                    "CXX_FOR_BUILD": _native_tool("g++"),
-                    "HOSTPKG_CONFIG": _host_pkg_config(ctx),
-
-                    # Native host utilities linked against staged host-tools
-                    # libraries need this runtime path.
-                    "LD_LIBRARY_PATH": host.get("LD_LIBRARY_PATH") or ""
-                })
+            case EnvironmentProfile.TARGET:
+                return cls.target(
+                    ctx=ctx,
+                    inherit=inherit,
+                )
         
             case _:
                 raise ValueError(f"Unsupported environment profile: {profile!r}")

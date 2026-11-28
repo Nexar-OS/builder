@@ -18,10 +18,21 @@ class EnvironmentProfile(StrEnum):
     """
 
     NATIVE = auto()
+    """
+    Clean, isolated shell environment of the build machine.
+
+    Provides access to the build machine's native binaries and libraries.
+    """
 
     HOST_TOOLS = auto()
+    """
+    Native build environment extended with a dedicated host-tools directory.
+    """
 
     TARGET = auto()
+    """
+    Isolated cross-compilation environment for building target binaries.
+    """
 
 # Variables that MUST NOT leak from one package-discovery configuration
 # into another one.

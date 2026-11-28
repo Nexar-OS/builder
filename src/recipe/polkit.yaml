@@ -1,0 +1,44 @@
+name: polkit
+homepage: https://github.com/polkit-org/polkit/
+license:
+  - LGPL-2.1-or-later
+description: Framework for desktop privilege authorization.
+
+version: '128'
+
+version_source:
+  type: github
+  repo: polkit-org/polkit
+
+dependencies:
+  required:
+    - glib
+    - dbus
+    - libexpat
+
+  build:
+    - glib
+    - dbus
+    - duktape
+    - gobject-introspection
+  
+  host:
+    - gobject-introspection
+
+sources:
+  - type: tarball
+    name: polkit
+    url: https://github.com/polkit-org/polkit/archive/refs/tags/${version}.tar.gz
+    md5hash: f1a11d7fedaa6c8c32e846eb6bc0181b
+
+build:
+  method: OUT_OF_SOURCE
+
+  build_system:
+    type: meson
+    use_pkgconf_wrapper: false
+
+    config_args:
+      - --prefix=/usr
+      - -Dtests=false
+      - -Dman=false

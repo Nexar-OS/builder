@@ -26,13 +26,13 @@ def _create_wrapper(dir: Path, role: Literal["target", "host"]) -> Path:
     
 
 def TARGET_WRAPPER(ctx: "BuildContext"):
-    _create_wrapper(
+    return _create_wrapper(
         dir=ctx.build_dir / "pkg-config-wrapper",
         role="target",
     )
 
 def HOST_WRAPPER(ctx: "BuildContext"):
-    _create_wrapper(
+    return _create_wrapper(
         dir=ctx.build_dir / "pkg-config-wrapper",
         role="host",
     )

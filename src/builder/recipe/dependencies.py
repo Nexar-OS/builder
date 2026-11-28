@@ -204,7 +204,14 @@ class DependencyGraph():
         match self.kind:
             case DependencyKind.BUILD:
                 yield from _dependencies(
-                    role=BuildRole.SYSROOT,
+                    role=(
+                        BuildRole.SYSROOT
+
+                        # If a dependent is built as host,
+                        # build dependencies will also be made available in host_tools
+                        if recipe.build_role != BuildRole.HOST
+                        else BuildRole.HOST
+                    ),
                     list=dependencies.build or []
                 )
             
@@ -216,7 +223,14 @@ class DependencyGraph():
 
             case DependencyKind.RUNTIME:
                 yield from _dependencies(
-                    role=BuildRole.TARGET,
+                    role=(
+                        BuildRole.TARGET
+
+                        # If a dependent is built as host,
+                        # runtime dependencies will also be made available in host_tools
+                        if recipe.build_role != BuildRole.HOST
+                        else BuildRole.HOST
+                    ),
                     list=dependencies.required or []
                 )
             

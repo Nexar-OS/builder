@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 #
 # This wrapper extends the search paths of pkg-config to first
 # search the host_tools directories and then the native ones.

@@ -1,0 +1,23 @@
+name: python3-setuptools
+homepage: https://github.com/python/cpython/
+license:
+  - MIT
+description: The setuptools python3 module.
+
+version: latest
+
+dependencies:  
+  host:
+    - python3
+
+build:
+  method: OUT_OF_SOURCE
+
+  build_system:
+    type: custom
+
+    install: |
+      ${host_tools}/usr/bin/python3 -m pip install \
+        --root="$DESTDIR" \
+        --prefix=/usr \
+        setuptools

@@ -221,26 +221,30 @@ class Environment:
             *_PKG_CONFIG_VARIABLES,
             *_BUILD_VARIABLES,
             *_HOST_VARIABLES,
-            "HOSTPKG_CONFIG"
+            "HOSTPKG_CONFIG",
+            "LD_LIBRARY_PATH"
         ):
             variables.pop(key, None)
 
-        # Native tool discovery should use the build machine's $PATH
+        # Resolve build-machine tools now. Later, a staged PATH
+        # might be added, so bare names could be shadowed.
+        native_tools = {
+            "CC": "gcc",
+            "CXX": "g++",
+            "AR": "ar",
+            "AS": "as",
+            "LD": "ld",
+            "NM": "nm",
+            "RANLIB": "ranlib",
+            "STRIP": "strip",
+            "OBJCOPY": "objcopy",
+            "OBJDUMP": "objdump",
+            "READELF": "readelf",
+            "PKG_CONFIG": "pkg-config",
+        }
         variables.update({
-            # Resolve build-machine tools now. Later, a staged
-            # PATH might be added, so bare names could be shadowed.
-            "CC": _native_tool("gcc"),
-            "CXX": _native_tool("g++"),
-            "AR": _native_tool("ar"),
-            "AS": _native_tool("as"),
-            "LD": _native_tool("ld"),
-            "NM": _native_tool("nm"),
-            "RANLIB": _native_tool("ranlib"),
-            "STRIP": _native_tool("strip"),
-            "OBJCOPY": _native_tool("objcopy"),
-            "OBJDUMP": _native_tool("objdump"),
-            "READELF": _native_tool("readelf"),
-            "PKG_CONFIG": _native_tool("pkg-config"),
+            variable: _native_tool(tool)
+            for variable, tool in native_tools.items()
         })
 
         return cls(
@@ -274,24 +278,27 @@ class Environment:
             if part
         )
 
+        # CMake find_package/find_library checks the staged host prefix first
+        variables["CMAKE_PREFIX_PATH"] = str(prefix / "usr")
+        variables["CMAKE_INCLUDE_PATH"] = str(prefix / "usr" / "include")
+        variables["CMAKE_LIBRARY_PATH"] = os.pathsep.join(
+            str(path)
+            for path in _library_dirs(prefix)
+        )
+
+        # Ensure clean pkg-config search
+        variables.pop("PKG_CONFIG_SYSROOT_DIR", None)
+        variables.pop("PKG_CONFIG_LIBDIR", None)
+        variables.pop("PKG_CONFIG_PATH", None)
+
         # Host-side runtime lookup, when needed, may use staged host
         # libraries.
-        variables["LD_LIBRARY_PATH"] = os.pathsep.join(
+        host_rpath = os.pathsep.join(
             str(path) for path in
             _library_dirs(prefix, ctx.build_machine.triple)
         )
-        
-        # CMake find_package/find_library checks the staged host prefix first
-        variables["CMAKE_PREFIX_PATH"] = str(prefix / "usr")
 
-        # host-tools is a DESTDIR-staging root. Its .pc files normally contain a prefix
-        # so pkg-config must rebase those through its staging root.
-        variables["PKG_CONFIG_SYSROOT_DIR"] = str(prefix)
-        variables["PKG_CONFIG_LIBDIR"] = os.pathsep.join(
-            str(path) for path in
-            _pkgconfig_dirs(prefix)
-        )
-        variables.pop("PKG_CONFIG_PATH", None)
+        variables["LDFLAGS"] = f"-Wl,-rpath,{host_rpath}"
 
         return cls(
             profile=EnvironmentProfile.HOST_TOOLS,
@@ -359,8 +366,7 @@ class Environment:
         host_bin = (ctx.toolchain_host_tools / "usr" / "bin").resolve()
         current_path = variables.get("PATH", "")
         path_entries = [
-            e
-            for e in current_path.split(os.pathsep)
+            e for e in current_path.split(os.pathsep)
             if e
         ]
 
@@ -368,6 +374,11 @@ class Environment:
             path_entries.append(str(host_bin))
         
         variables["PATH"] = os.pathsep.join(path_entries)
+
+        variables["LD_LIBRARY_PATH"] = os.pathsep.join(
+            str(path) for path in
+            _library_dirs(ctx.toolchain_host_tools, ctx.build_machine.triple)
+        )
 
         return cls(
             profile=EnvironmentProfile.TARGET,
@@ -407,9 +418,10 @@ class Environment:
             *_BUILD_VARIABLES
         ):
             variables.pop(key, None)
-        
+
         # Apply the toolchain's configured environment first.
-        variables.update(toolchain.env)
+        toolchain_env = dict(toolchain.env)
+        variables.update(toolchain_env)
 
         return cls(
             profile=profile,

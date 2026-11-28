@@ -66,10 +66,6 @@ class Meson(BuildSystem):
             if self.additional_binaries:
                 f.write("\n".join(self.additional_binaries) + "\n")
 
-            f.write("[properties]\n")
-            f.write(f"sys_root = '{recipe.ctx.toolchain_host_tools}'\n")
-            f.write(f"pkg_config_libdir = '{recipe.ctx.toolchain_host_tools / 'usr/lib/pkgconfig'}'\n")
-
     def configure(self,
                   recipe: BuildRecipe,
                   toolchain: Toolchain,

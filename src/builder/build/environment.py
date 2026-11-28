@@ -367,13 +367,13 @@ class Environment:
         current_path = variables.get("PATH", "")
         path_entries = [
             e for e in current_path.split(os.pathsep)
-            if e
+            if e and e != str(host_bin)
         ]
-
-        if str(host_bin) not in path_entries:
-            path_entries.append(str(host_bin))
         
-        variables["PATH"] = os.pathsep.join(path_entries)
+        variables["PATH"] = os.pathsep.join([
+            str(host_bin),
+            *path_entries
+        ])
 
         variables["LD_LIBRARY_PATH"] = os.pathsep.join(
             str(path) for path in

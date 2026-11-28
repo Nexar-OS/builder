@@ -6,6 +6,7 @@ import shlex
 from typing import Mapping, TYPE_CHECKING
 from dataclasses import dataclass, field
 from enum import StrEnum, auto
+from builder.utils import pkgconfig
 
 if TYPE_CHECKING:
     from .context import BuildContext
@@ -290,6 +291,11 @@ class Environment:
         variables.pop("PKG_CONFIG_SYSROOT_DIR", None)
         variables.pop("PKG_CONFIG_LIBDIR", None)
         variables.pop("PKG_CONFIG_PATH", None)
+
+        # Employ a pkg-config wrapper to search both host_tools
+        # and native machine pkg-config database directories.
+        variables["HOST_TOOLS_PREFIX"] = str(prefix)
+        variables["PKG_CONFIG"] = str(pkgconfig.HOST_WRAPPER(ctx))
 
         # Host-side runtime lookup, when needed, may use staged host
         # libraries.

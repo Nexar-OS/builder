@@ -248,7 +248,7 @@ def load_or_build_cross_toolchain(ctx: BuildContext):
     return toolchain
 
 
-from builder.utils.pkgconfig import load_pkgconfig_wrapper
+from builder.utils.pkgconfig import TARGET_WRAPPER
 
 class CrossToolchain(Toolchain):
     """
@@ -269,8 +269,7 @@ class CrossToolchain(Toolchain):
         self.ctx = ctx
 
         # Load pkg-config wrapper
-        self.pkg_config_wrapper = self.prefix / "pkg-config_wrapper"
-        load_pkgconfig_wrapper(self.pkg_config_wrapper)
+        self.pkg_config_wrapper = str(TARGET_WRAPPER(ctx=ctx))
 
     @property
     def pkg_config(self) -> str:

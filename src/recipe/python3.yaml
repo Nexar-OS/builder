@@ -1,0 +1,78 @@
+name: python3
+homepage: https://github.com/python/cpython/
+license:
+  - PSF-2.0-or-later
+description: Python3 interpreter, standard library, dev headers and pip support
+
+version: v3.15.2
+
+version_source:
+  type: github
+  repo: python/cpython
+  identifier: tags
+
+dependencies:
+  required:
+    - libffi
+    - openssl
+    - zlib
+    - bzip2
+    - xz
+    - readline
+    - ncurses
+    - libexpat
+
+  build:
+    - libffi
+    - openssl
+    - zlib
+    - bzip2
+    - xz
+    - readline
+    - ncurses
+    - libexpat
+  
+  host:
+    # For cross-compilation, python3 requires itself as a native binary.
+    # We therefore build it as "HOST" first.
+    - python3
+
+sources:
+  - type: tarball
+    name: python3
+    url: https://github.com/python/cpython/archive/refs/tags/${version}.tar.gz
+    md5hash: 3d32712bca53fb7539fccda92f283aec
+
+build:
+  method: OUT_OF_SOURCE
+
+  env:
+    LD_LIBRARY_PATH: ${host_tools}/usr/lib:${host_tools}/usr/lib64
+
+  build_system:
+    type: custom
+
+    configure: |
+      cd "$BUILD"
+    
+      echo "$LD_LIBRARY_PATH"
+
+      CONFIG_ARGS="
+        --prefix=/usr
+        --enable-shared
+        --with-ensurepip=install
+      "
+
+      # When building for HOST, don't use --with-build-python3
+      if [ "$ROLE" != "HOST" ]; then
+        CONFIG_ARGS="$CONFIG_ARGS --with-build-python=${host_tools}/usr/bin/python3"
+      fi
+
+      "$SOURCE/configure" $CONFIG_ARGS
+    
+    build: |
+      make -j${num_jobs}
+    
+    install: |
+      cd "$BUILD"
+      make DESTDIR="$DESTDIR" install

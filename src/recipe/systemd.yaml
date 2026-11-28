@@ -45,6 +45,9 @@ dependencies:
     - util-linux
     - xz
   
+  host:
+    - python3-jinja2
+  
 sources:
   - type: tarball
     name: systemd

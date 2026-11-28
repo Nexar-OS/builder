@@ -24,6 +24,10 @@ dependencies:
     - glib
     - libffi
     - cairo
+  
+  host:
+    - python3
+    - python3-setuptools
 
 sources:
   - type: tarball

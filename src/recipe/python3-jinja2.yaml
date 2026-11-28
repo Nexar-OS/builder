@@ -1,0 +1,23 @@
+name: python3-jinja2
+homepage: https://pypi.org/project/Jinja2/
+license:
+  - BSD
+description: The jinja2 python3 module.
+
+version: latest
+
+dependencies:  
+  host:
+    - python3
+
+build:
+  method: OUT_OF_SOURCE
+
+  build_system:
+    type: custom
+
+    install: |
+      ${host_tools}/usr/bin/python3 -m pip install \
+        --root="$DESTDIR" \
+        --prefix=/usr \
+        jinja2

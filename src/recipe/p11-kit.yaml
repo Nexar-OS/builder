@@ -1,0 +1,26 @@
+name: p11-kit
+homepage: https://github.com/p11-glue/p11-kit/
+license:
+  - https://github.com/p11-glue/p11-kit/?tab=License-1-ov-file
+description: Provides a way to load and enumerate PKCS#11 modules.
+
+version: 0.26.6
+
+version_source:
+  type: github
+  repo: p11-glue/p11-kit
+
+sources:
+  - type: tarball
+    name: p11-kit
+    url: https://github.com/p11-glue/p11-kit/releases/download/${version}/p11-kit-${version}.tar.xz
+    md5hash: 496bda8527f3eb41973e7e29b113a181
+
+build:
+  method: OUT_OF_SOURCE
+
+  build_system:
+    type: meson
+
+    config_args:
+      - --prefix=/usr

@@ -1,0 +1,27 @@
+name: libnvme
+homepage: https://github.com/linux-nvme/libnvme/
+license:
+  - LGPL-2.1-or-later
+description: C Library for NVM Express
+
+version: v1.16.2
+
+version_source:
+  type: github
+  repo: linux-nvme/libnvme
+
+sources:
+  - type: tarball
+    name: libnvme
+    url: https://github.com/linux-nvme/libnvme/archive/refs/tags/${version}.tar.gz
+    md5hash: a6554fb50022d762021fc1e949e01520
+
+build:
+  method: OUT_OF_SOURCE
+
+  build_system:
+    type: meson
+
+    config_args:
+      - --prefix=/usr
+      - -Dtests=false

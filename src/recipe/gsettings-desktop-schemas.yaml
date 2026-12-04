@@ -1,0 +1,38 @@
+name: gsettings-desktop-schemas
+homepage: https://github.com/GNOME/gsettings-desktop-schemas/
+license: unknown
+description: Collection of GSettings schemas for settings shared by various components of a desktop.
+
+version: '51.0'
+
+version_source:
+  type: github
+  repo: GNOME/gsettings-desktop-schemas
+  identifier: tags
+  note_filter: ''
+
+sources:
+  - type: tarball
+    name: gsettings-desktop-schemas
+    url: https://github.com/GNOME/gsettings-desktop-schemas/archive/refs/tags/${version}.tar.gz
+    md5hash: 6ff537f63a8ea556e9f7cddbc4ff2a6f
+
+dependencies:
+  build:
+    - glib
+
+  host:
+    - gobject-introspection
+
+
+build:
+  method: OUT_OF_SOURCE
+
+  build_system:
+    type: meson
+
+    additional_binaries:
+      - g-ir-scanner = '${host_tools}/usr/bin/g-ir-scanner'
+
+    config_args:
+      - --prefix=/usr

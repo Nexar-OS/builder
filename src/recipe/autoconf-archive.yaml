@@ -1,0 +1,27 @@
+name: autoconf-archive
+homepage: https://mirrors.edge.kernel.org/gnu/autoconf-archive/
+license:
+  - GPL-3.0-or-later
+description: GNU autoconf macro archive.
+
+version: 2026.11.11
+
+version_source:
+  type: web
+  url: https://mirrors.edge.kernel.org/gnu/autoconf-archive/
+  regex: autoconf\-archive\-(?P<version>[0-9][A-Za-z0-9._+-]*)\.tar\.xz
+
+sources:
+  - type: tarball
+    name: autoconf-archive
+    url: https://mirrors.edge.kernel.org/gnu/autoconf-archive/autoconf-archive-${version}.tar.xz
+    md5hash: 8d1d2da949c546775fd7a03dadb03ef2
+
+build:
+  method: OUT_OF_SOURCE
+
+  build_system:
+    type: autotools
+
+    config_args:
+      - --prefix=/usr

@@ -1,0 +1,34 @@
+name: libgpg-error
+homepage: https://github.com/gpg/libgpg-error/
+license:
+  - GPL-2.0-or-later
+  - LGPL-2.1-or-later
+description: Error codes used by GnuPG et al.
+
+version: libgpg-error-1.62
+
+version_source:
+  type: github
+  repo: gpg/libgpg-error
+  identifier: tags
+  note_filter: libgpg-error
+
+sources:
+  - type: tarball
+    name: libgpg-error
+    url: https://www.gnupg.org/ftp/gcrypt/libgpg-error/${version}.tar.bz2
+    md5hash: 0a24a2e703d1b8d5afe11a09fb06605d
+
+build:
+  method: OUT_OF_SOURCE
+
+  prepare: |
+    cd "$SOURCE"
+    autoreconf -fi
+
+  build_system:
+    type: autotools
+
+    config_args:
+      - --prefix=/usr
+      - --disable-doc

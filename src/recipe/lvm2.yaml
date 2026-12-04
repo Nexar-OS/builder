@@ -37,3 +37,8 @@ build:
       
     config_args:
       - --prefix=/usr
+      - --libdir=/usr/lib
+      - --enable-pkgconfig
+      - --enable-cmdlib
+      - --enable-udev_sync
+      - --with-usrlibdir=/usr/lib

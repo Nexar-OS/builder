@@ -1,0 +1,69 @@
+name: libblockdev
+homepage: https://github.com/storaged-project/libblockdev/
+license:
+  - LGPL-2.1-or-later
+description: Library for low-level manipulation of block devices.
+
+version: 3.6.0
+
+version_source:
+  type: github
+  repo: storaged-project/libblockdev
+
+dependencies:
+  required:
+    - glib
+    - keyutils
+    - lvm2 # devmapper
+    - e2fsprogs # ext2fs and e2p
+    - libyaml
+    - json-glib
+    - libbytesize
+    - libnvme
+    - libatasmart
+
+
+  build:
+    - glib
+    - gobject-introspection
+    - cryptsetup
+    - lvm2
+    - util-linux
+    - keyutils
+    - e2fsprogs # ext2fs and e2p
+    - libyaml
+    - json-glib
+    - libbytesize
+    - libnvme
+    - libatasmart
+  
+  host:
+    - autoconf-archive
+
+sources:
+  - type: tarball
+    name: libblockdev
+    url: https://github.com/storaged-project/libblockdev/archive/refs/tags/${version}.tar.gz
+    md5hash: 92952321d1dcf02f058119055e63211f
+
+build:
+  method: OUT_OF_SOURCE
+
+  env:
+    ACLOCAL_PATH: "${host_tools}/usr/share/aclocal"
+
+  prepare: |
+    cd "$SOURCE"
+    autoreconf -fi
+
+  build_system:
+    type: autotools
+
+    config_args:
+      - --prefix=/usr
+      - --sysconfdir=/etc
+      - --without-escrow
+      - --without-gtk-doc
+      - --without-nvdimm
+      - --without-smartmontools
+      - --without-tools

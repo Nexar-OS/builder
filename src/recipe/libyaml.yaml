@@ -1,0 +1,30 @@
+name: libyaml
+homepage: https://github.com/yaml/libyaml/
+license:
+  - MIT
+description: Library for parsing YAML.
+
+version: 0.2.7
+
+version_source:
+  type: github
+  repo: yaml/libyaml
+
+sources:
+  - type: tarball
+    name: libyaml
+    url: https://github.com/yaml/libyaml/archive/refs/tags/${version}.tar.gz
+    md5hash: e65b393cd8d4aebb2e51d90184acf259
+
+build:
+  method: OUT_OF_SOURCE
+
+  prepare: |
+    cd "$SOURCE"
+    autoreconf -fi
+
+  build_system:
+    type: autotools
+
+    config_args:
+      - --prefix=/usr

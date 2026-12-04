@@ -1,0 +1,36 @@
+name: libical
+homepage: https://github.com/libical/libical/
+license:
+  - LGPL-2.1-or-later
+  - MPL-2.0-or-later
+description: Open Source implementation of the iCalendar protocols and protocol data units.
+
+version: v4.0.8
+
+version_source:
+  type: github
+  repo: libical/libical
+
+sources:
+  - type: tarball
+    name: libical
+    url: https://github.com/libical/libical/archive/refs/tags/${version}.tar.gz
+    md5hash: 786e0e16cca6fc4d14c3be31179021ea
+
+build:
+  method: OUT_OF_SOURCE
+
+  build_system:
+    type: cmake
+
+    config_args:
+      - -DCMAKE_INSTALL_PREFIX=/usr
+      - -DCMAKE_INSTALL_LIBDIR=lib
+      - -DICAL_BUILD_DOCS=OFF
+      - -DICAL_BUILD_TESTING=OFF
+      - -DICAL_GLIB=OFF
+      - -DGOBJECT_INTROSPECTION=OFF
+      - -DWITH_CXX_BINDINGS=OFF
+      - -DUSE_BUILTIN_TZDATA=OFF
+      - -DLIBICAL_JAVA_BINDINGS=OFF
+      - -DCMAKE_DISABLE_FIND_PACKAGE_ICU=TRUE

@@ -3,7 +3,7 @@ homepage: https://gitlab.com/cryptsetup/cryptsetup
 license: GPL-2.0-or-later
 description: Utility for conveniently setting up disk encryption based on the dm-crypt kernel module
 
-version: 2.3.2
+version: 2.8.9
 
 version_source:
   type: nested

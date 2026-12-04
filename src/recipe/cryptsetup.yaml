@@ -32,12 +32,12 @@ dependencies:
     - lvm2
     - libpopt
     - json-c
-  
+
 sources:
   - type: tarball
     name: cryptsetup
     url: https://www.kernel.org/pub/linux/utils/cryptsetup/v${version.major}.${version.minor}/cryptsetup-${version}.tar.xz
-    md5hash: 6e4ffb6d35a73f7539a5d0c1354654cd
+    md5hash: 726e0db8a08cbbd447e33f2b08960f68
 
 build:
   method: OUT_OF_SOURCE
@@ -47,3 +47,5 @@ build:
       
     config_args:
       - --prefix=/usr
+      - --disable-asciidoc
+      - --disable-ssh-token

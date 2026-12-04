@@ -1,0 +1,31 @@
+name: libatasmart
+homepage: https://github.com/libatasmart/libatasmart/
+license:
+  - LGPL-2.1-or-later
+description: libatasmart only does ATA S.M.A.R.T
+
+version: v0.19
+
+version_source:
+  type: github
+  repo: libatasmart/libatasmart
+  identifier: tags
+
+sources:
+  - type: tarball
+    name: libatasmart
+    url: https://github.com/libatasmart/libatasmart/archive/refs/tags/${version}.tar.gz
+    md5hash: 9566992138a0fcf1e1ca1f84bf336a7e
+
+build:
+  method: OUT_OF_SOURCE
+
+  prepare: |
+    cd "$SOURCE"
+    autoreconf -fi
+
+  build_system:
+    type: autotools
+
+    config_args:
+      - --prefix=/usr

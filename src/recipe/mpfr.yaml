@@ -16,6 +16,13 @@ sources:
     url: https://www.mpfr.org/mpfr-current/mpfr-${version}.tar.xz
     md5hash: 7c32c39b8b6e3ae85f25156228156061
 
+dependencies:
+  required:
+    - gmp
+
+  build:
+    - gmp
+
 build:
   method: OUT_OF_SOURCE
 

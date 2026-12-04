@@ -1,0 +1,29 @@
+name: json-glib
+homepage: https://github.com/GNOME/json-glib/
+license:
+  - LGPL-2.1-or-later
+description: suite of JSON-related tools using GLib and GObject.
+
+version: 1.10.8
+
+version_source:
+  type: github
+  repo: GNOME/json-glib
+  identifier: tags
+
+sources:
+  - type: tarball
+    name: json-glib
+    url: https://github.com/GNOME/json-glib/archive/refs/tags/${version}.tar.gz
+    md5hash: 06a8d03e8696396d3421e8a54aadb032
+
+build:
+  method: OUT_OF_SOURCE
+
+  build_system:
+    type: meson
+    use_pkgconf_wrapper: false
+
+    config_args:
+      - --prefix=/usr
+      - -Dtests=false

@@ -1,0 +1,44 @@
+name: upower
+homepage: https://gitlab.freedesktop.org//upower/upower/
+license:
+  - LGPL-2.0-or-later
+description: Power management support for DeviceKit.
+
+version: v1.91.5
+
+version_source:
+  type: gitlab
+  repo: upower/upower
+  base_url: https://gitlab.freedesktop.org/
+
+dependencies:
+  required:
+    - glib
+    - dbus
+    - libusb
+
+  build:
+    - glib
+    - dbus
+    - libusb
+  
+  host:
+    - gobject-introspection
+
+sources:
+  - type: tarball
+    name: upower
+    url: https://gitlab.freedesktop.org//upower/upower/-/archive/${version}/upower-${version}.tar.gz
+    md5hash: 6281b52c488bae0780aff36f3eb629f4
+
+build:
+  method: OUT_OF_SOURCE
+
+  build_system:
+    type: meson
+
+    additional_binaries:
+      - g-ir-scanner = '${host_tools}/usr/bin/g-ir-scanner'
+
+    config_args:
+      - --prefix=/usr

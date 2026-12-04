@@ -17,12 +17,22 @@ sources:
     url: https://github.com/GNOME/json-glib/archive/refs/tags/${version}.tar.gz
     md5hash: 06a8d03e8696396d3421e8a54aadb032
 
+dependencies:
+  build:
+    - gobject-introspection
+
+  host:
+    - gobject-introspection
+
 build:
   method: OUT_OF_SOURCE
 
   build_system:
     type: meson
     use_pkgconf_wrapper: false
+
+    additional_binaries:
+      - g-ir-scanner = '${host_tools}/usr/bin/g-ir-scanner'
 
     config_args:
       - --prefix=/usr

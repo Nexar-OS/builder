@@ -1,0 +1,46 @@
+name: gcr
+homepage: https://github.com/GNOME/gcr/
+license:
+  - LGPL-2.0-or-later
+description: Library for displaying certificates and crypto UI.
+
+version: 4.4.1
+
+version_source:
+  type: github
+  repo: GNOME/gcr
+  identifier: tags
+  note_filter: ''
+
+dependencies:
+  required:
+    - libgcrypt
+    - p11-kit
+
+  build:
+    - libgcrypt
+    - p11-kit
+
+  host:
+    - gobject-introspection
+
+sources:
+  - type: tarball
+    name: gcr
+    url: https://github.com/GNOME/gcr/archive/refs/tags/${version}.tar.gz
+    md5hash: f160f88b711f8d94c98c231007fa3a0c
+
+build:
+  method: OUT_OF_SOURCE
+
+  build_system:
+    type: meson
+
+    additional_binaries:
+      - g-ir-scanner = '${host_tools}/usr/bin/g-ir-scanner'
+
+    config_args:
+      - --prefix=/usr
+      - -Dssh_agent=false
+      - -Dgtk4=false
+      - -Dgtk_doc=false

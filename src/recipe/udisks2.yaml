@@ -1,0 +1,51 @@
+name: udisks2
+homepage: https://github.com/storaged-project/udisks/
+license:
+  - LGPL-2.1-or-later
+description: Storage device management daemon.
+
+version: udisks-2.12.0
+
+version_source:
+  type: github
+  repo: storaged-project/udisks
+
+dependencies:
+  required:
+    - polkit
+    - glib
+    - dbus
+    - libgudev
+    - libblockdev
+
+  optional:
+    - lvm2
+    - ntfs-3g
+    - dosfstools
+    - cryptsetup
+
+  build:
+    - glib
+    - dbus
+    - polkit
+    - libgudev
+    - libblockdev
+
+sources:
+  - type: tarball
+    name: udisks2
+    url: https://github.com/storaged-project/udisks/archive/refs/tags/${version}.tar.gz
+    md5hash: 0322247503ebe3fdfe44b8e224cf374d
+
+build:
+  method: IN_SOURCE
+
+  prepare: |
+    cd "$SOURCE"
+    autoreconf -fi
+
+  build_system:
+    type: autotools
+
+    config_args:
+      - --prefix=/usr

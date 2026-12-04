@@ -1,0 +1,48 @@
+name: bluez
+homepage: https://bluez.org/
+license:
+  - LGPL-2.0-or-later
+description: Bluetooth protocol stack.
+
+version: '5.88'
+
+version_source:
+  type: github
+  repo: bluez/bluez
+
+dependencies:
+  required:
+    - dbus
+    - glib
+    - libical
+
+  build:
+    - dbus
+    - glib
+    - libical
+  
+  optional:
+    - cups
+
+sources:
+  - type: tarball
+    name: bluez
+    url: https://github.com/bluez/bluez/archive/refs/tags/${version}.tar.gz
+    md5hash: 70dbf5fa3523d98316e1d7a2a8482603
+
+build:
+  method: OUT_OF_SOURCE
+
+  prepare: |
+    cd "$SOURCE"
+    autoreconf -fi
+
+  build_system:
+    type: autotools
+
+    config_args:
+      - --prefix=/usr
+      - --sysconfdir=/etc
+      - --localstatedir=/var
+      - --enable-library
+      - --disable-manpages

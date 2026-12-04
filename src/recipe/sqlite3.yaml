@@ -1,0 +1,29 @@
+name: sqlite3
+homepage: https://sqlite.org
+license:
+  - blessing
+description: A self-contained, serverless, zero-configuration SQL database engine.
+
+version: '3540100'
+
+version_source:
+  type: web
+  url: https://www.sqlite.org/download.html
+  regex: sqlite\-autoconf\-(?P<version>[0-9][A-Za-z0-9._+-]*)\.tar\.gz
+
+sources:
+  - type: tarball
+    name: sqlite3
+    url: https://www.sqlite.org/2026/sqlite-autoconf-${version}.tar.gz
+
+build:
+  method: OUT_OF_SOURCE
+
+  build_system:
+    type: autotools
+
+    config_args:
+      - --prefix=/usr
+      - --enable-shared
+      - --enable-static
+      - --disable-readline

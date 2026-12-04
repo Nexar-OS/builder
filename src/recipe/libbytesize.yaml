@@ -1,0 +1,40 @@
+name: libbytesize
+homepage: https://github.com/storaged-project/libbytesize/
+license:
+  - LGPL-2.1-or-later
+description: Library providing a C class for working with arbitrary big sizes in bytes
+
+version: '2.12'
+
+version_source:
+  type: github
+  repo: storaged-project/libbytesize
+
+dependencies:
+  required:
+    - gmp
+    - mpfr
+
+  build:
+    - gmp
+    - mpfr
+
+sources:
+  - type: tarball
+    name: libbytesize
+    url: https://github.com/storaged-project/libbytesize/archive/refs/tags/${version}.tar.gz
+    md5hash: 389935c97bd1f136f7cca565016e8b74
+
+build:
+  method: IN_SOURCE
+
+  prepare: |
+    cd "$SOURCE"
+    autoreconf -fi
+
+  build_system:
+    type: autotools
+
+    config_args:
+      - --prefix=/usr
+      - --disable-gtk-doc

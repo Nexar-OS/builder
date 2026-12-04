@@ -1,0 +1,36 @@
+name: libgcrypt
+homepage: https://github.com/gpg/libgcrypt/
+license:
+  - LGPL-2.1-or-later
+  - GPL-2.0-or-later
+description: The GNU crypto library.
+
+version: libgcrypt-1.12.4
+
+version_source:
+  type: github
+  repo: gpg/libgcrypt
+  identifier: tags
+  note_filter: libgcrypt
+
+dependencies:
+  required:
+    - libgpg-error
+
+  build:
+    - libgpg-error
+
+sources:
+  - type: tarball
+    name: libgcrypt
+    url: https://www.gnupg.org/ftp/gcrypt/libgcrypt/${version}.tar.bz2
+    md5hash: 93dbb26a9caaeb0cdae4a6dcd8c04300
+
+build:
+  method: OUT_OF_SOURCE
+
+  build_system:
+    type: autotools
+
+    config_args:
+      - --prefix=/usr

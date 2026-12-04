@@ -36,7 +36,9 @@ build:
 
   build_system:
     type: meson
-    use_pkgconf_wrapper: false
+
+    additional_binaries:
+      - g-ir-scanner = '${host_tools}/usr/bin/g-ir-scanner'
 
     config_args:
       - --prefix=/usr

@@ -1,0 +1,32 @@
+name: keyutils
+homepage: https://ftp.ludd.ltu.se/mirrors/blfs/svn/k/
+license:
+  - GPL-2.0-or-later
+description: Linux key management utility and library.
+
+version: 1.6.3
+
+version_source:
+  type: web
+  url: https://ftp.ludd.ltu.se/mirrors/blfs/svn/k/
+  regex: keyutils\-(?P<version>[0-9][A-Za-z0-9._+-]*)\.tar\.gz
+
+sources:
+  - type: tarball
+    name: keyutils
+    url: https://ftp.ludd.ltu.se/mirrors/blfs/svn/k/keyutils-${version}.tar.gz
+    md5hash: 6b70b2b381c1b6d9adfaf66d5d3e7c00
+
+build:
+  method: IN_SOURCE
+
+  build_system:
+    type: custom
+
+    build: |
+      cd "$BUILD"
+      make -j${num_jobs}
+    
+    install: |
+      cd "$BUILD"
+      make NO_ARLIB=1 DESTDIR="$DESTDIR" LIBDIR=/usr/lib BINDIR=/usr/bin SBINDIR=/usr/sbin install

@@ -14,10 +14,12 @@ dependencies:
   required:
     - gmp
     - mpfr
+    - pcre2
 
   build:
     - gmp
     - mpfr
+    - pcre2
 
 sources:
   - type: tarball
@@ -37,4 +39,3 @@ build:
 
     config_args:
       - --prefix=/usr
-      - --disable-gtk-doc

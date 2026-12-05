@@ -37,6 +37,10 @@ sudo chroot $MOUNT sh -c "grub-mkconfig -o /boot/grub/grub.cfg" &> /dev/null
 sudo sed -i "s|$EFI_PART|/dev/vda1|g" "$MOUNT/boot/grub/grub.cfg"
 sudo sed -i "s|$ROOT_PART|/dev/vda2|g" "$MOUNT/boot/grub/grub.cfg"
 
+# Setup locale
+echo ">> Generating locale..."
+sudo chroot $MOUNT sh -c "locale-gen" &> /dev/null
+
 # Delete mount
 sh script/umount.sh
 

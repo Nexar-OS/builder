@@ -19,9 +19,11 @@ sources:
 dependencies:
   required:
     - libgudev
+    - libevdev
 
   build:
     - libgudev
+    - libevdev
 
 build:
   method: OUT_OF_SOURCE

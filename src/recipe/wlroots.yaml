@@ -1,0 +1,50 @@
+name: wlroots
+homepage: https://gitlab.freedesktop.org//wlroots/wlroots/
+license:
+  - MIT
+description: A modular Wayland compositor building library.
+
+version: 0.20.2
+
+version_source:
+  type: gitlab
+  repo: wlroots/wlroots
+  base_url: https://gitlab.freedesktop.org/
+
+dependencies:
+  required:
+    - wayland
+    - wayland-protocols
+    - libdrm
+    - libinput
+    - pixman
+    - mesa
+    - libxkbcommon
+    - libx11
+
+  build:
+    - wayland
+    - wayland-protocols
+    - libdrm
+    - libinput
+    - pixman
+    - mesa
+    - libxkbcommon
+    - libx11
+
+sources:
+  - type: tarball
+    name: wlroots
+    url: https://gitlab.freedesktop.org//wlroots/wlroots/-/archive/${version}/wlroots-${version}.tar.gz
+    md5hash: 22284398379050094e64e8974a317bbb
+
+build:
+  method: OUT_OF_SOURCE
+
+  build_system:
+    type: meson
+    use_pkgconf_wrapper: false
+
+    config_args:
+      - --prefix=/usr
+      - -Dexamples=false

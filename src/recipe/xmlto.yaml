@@ -40,3 +40,6 @@ build:
 
   build_system:
     type: autotools
+
+    config_args:
+      - --prefix=/usr

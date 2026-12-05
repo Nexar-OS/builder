@@ -24,6 +24,8 @@ dependencies:
     - libdrm
     - xwayland
     - gdk-pixbuf
+    - llvm
+    - fontconfig
 
   optional:
     - bash-completion
@@ -44,9 +46,16 @@ sources:
     name: sway
     url: https://github.com/swaywm/sway/archive/refs/tags/${version}.tar.gz
     md5hash: 4fd5fbef5ed4b40cf432504047cd32b2
+  
+  - type: file
+    name: ipc-json.patch
+    url: "file://sway/ipc-json.patch"
 
 build:
   method: OUT_OF_SOURCE
+
+  patches:
+    - ipc-json.patch
 
   build_system:
     type: meson
@@ -54,3 +63,21 @@ build:
     config_args:
       - --prefix=/usr
       - -Dman-pages=disabled
+  
+  post_install: |
+    cat > "$DESTDIR/usr/bin/start-sway" <<'EOF'
+    #!/bin/bash
+    if ! pgrep -x seatd >/dev/null 2>&1; then
+      seatd &
+    fi
+
+    export WAYLAND_DISPLAY=wayland-0
+    export XDG_RUNTIME_DIR="/run/user/$(id -u)"
+    mkdir -p "$XDG_RUNTIME_DIR"
+    chmod 700 "$XDG_RUNTIME_DIR"
+
+    loadkeys us
+
+    exec sway
+    EOF
+    chmod +x "$DESTDIR/usr/bin/start-sway"

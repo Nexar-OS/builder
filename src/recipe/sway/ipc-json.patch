@@ -1,0 +1,11 @@
+--- sway/ipc-json.c
++++ sway/ipc-json.c
+@@ -1073,6 +1073,8 @@
+ 		case LIBINPUT_CONFIG_SCROLL_ON_BUTTON_DOWN:
+ 			scroll_method = "on_button_down";
+ 			break;
++		default:
++			break;
+ 		}
+ 		json_object_object_add(object, "scroll_method",
+ 				json_object_new_string(scroll_method));

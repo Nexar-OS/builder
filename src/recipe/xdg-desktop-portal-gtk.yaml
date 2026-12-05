@@ -1,0 +1,40 @@
+name: xdg-desktop-portal-gtk
+homepage: https://github.com/flatpak/xdg-desktop-portal-gtk/
+license:
+  - LGPL-2.1-or-later
+description: Gtk implementation of xdg-desktop-portal.
+
+version: 1.15.3
+
+version_source:
+  type: github
+  repo: flatpak/xdg-desktop-portal-gtk
+
+dependencies:
+  required:
+    - xdg-desktop-portal
+    - gtk3
+    - glib
+    - dbus
+
+  build:
+    - xdg-desktop-portal
+    - gtk3
+    - glib
+    - dbus
+
+sources:
+  - type: tarball
+    name: xdg-desktop-portal-gtk
+    url: https://github.com/flatpak/xdg-desktop-portal-gtk/archive/refs/tags/${version}.tar.gz
+    md5hash: fa0a7332c0a16d810e326ad8e1e08074
+
+build:
+  method: OUT_OF_SOURCE
+
+  build_system:
+    type: meson
+
+    config_args:
+      - --prefix=/usr
+      - -Dwallpaper=disabled

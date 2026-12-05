@@ -58,3 +58,12 @@ build:
     ln -sf libncursesw.so "$DESTDIR"/usr/lib/libncurses.so
     ln -sf libpanelw.so "$DESTDIR"/usr/lib/libpanel.so
     ln -sf libtinfow.so "$DESTDIR"/usr/lib/libtinfo.so
+
+    # Create tinfo pc file
+    if [ -f "$DESTDIR"/usr/lib/pkgconfig/tinfow.pc ]; then
+      sed \
+        -e 's/Name: tinfow/Name: tinfo/' \
+        -e 's/-ltinfow/-ltinfo/g' \
+        "$DESTDIR"/usr/lib/pkgconfig/tinfow.pc \
+        > "$DESTDIR"/usr/lib/pkgconfig/tinfo.pc
+    fi

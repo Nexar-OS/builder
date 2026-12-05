@@ -1,0 +1,38 @@
+name: locale-gen
+homepage: none
+license:
+  - MIT
+description: A simple locale generation script
+
+version: "1.0"
+
+dependencies:
+  required:
+    - glibc
+
+sources:
+  - type: file
+    name: locale-gen.sh
+    url: file://locale-gen/locale-gen.sh
+  
+  - type: file
+    name: locale.gen
+    url: file://locale-gen/locale.gen
+
+build:
+  method: OUT_OF_SOURCE
+
+  build_system:
+    type: custom
+
+    install: |
+      cd "$SOURCE"
+
+      mkdir -p "$DESTDIR/usr/bin"
+      
+      cp locale-gen.sh "$DESTDIR/usr/bin/locale-gen"
+      chmod 755 "$DESTDIR/usr/bin/locale-gen"
+
+      mkdir -p "$DESTDIR/etc"
+      cp locale.gen "$DESTDIR/etc/locale.gen"
+      chmod 755 "$DESTDIR/etc/locale.gen"

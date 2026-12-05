@@ -35,3 +35,4 @@ dependencies:
     - less
     - nano
     - gawk
+    - locale-gen

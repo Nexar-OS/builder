@@ -1,0 +1,41 @@
+name: foot
+homepage: https://codeberg.org/dnkl/foot/releases
+license:
+  - MIT
+description: A fast, lightweight and minimalistic Wayland terminal emulator
+
+version: 1.28.0
+
+version_source:
+  type: web
+  url: https://codeberg.org/dnkl/foot/releases
+  regex: foot\-(?P<version>[0-9][A-Za-z0-9._+-]*)\.tar\.gz
+
+dependencies:
+  required:
+    - wayland
+    - fontconfig
+    - freetype
+    - pixman
+
+  build:
+    - wayland
+    - fontconfig
+    - freetype
+    - pixman
+
+sources:
+  - type: tarball
+    name: foot
+    url: https://codeberg.org/dnkl/foot/releases/download/${version}/foot-${version}.tar.gz
+
+build:
+  method: OUT_OF_SOURCE
+
+  build_system:
+    type: meson
+
+    config_args:
+      - --prefix=/usr
+      - -Dtests=false
+      - -Ddocs=disabled

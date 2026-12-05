@@ -85,6 +85,8 @@ build:
     # don't ask me how they managed to do that...
     export WLR_NO_HARDWARE_CURSORS=1
 
+    export LANG=en_US.UTF-8
+
     sway
     EOF
     chmod +x "$DESTDIR/usr/bin/start-sway"

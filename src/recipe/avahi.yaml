@@ -1,0 +1,56 @@
+name: avahi
+homepage: https://github.com/avahi/avahi/
+license:
+  - LGPL-2.1-or-later
+description: Service Discovery using mDNS/DNS-SD
+
+version: v0.8
+
+version_source:
+  type: github
+  repo: avahi/avahi
+
+dependencies:
+  required:
+    - glib
+    - libexpat
+    - dbus
+    - libevent
+    - gdbm
+    - libdaemon
+
+  build:
+    - glib
+    - libexpat
+    - dbus
+    - libevent
+    - gdbm
+    - libdaemon
+
+sources:
+  - type: tarball
+    name: avahi
+    url: https://github.com/avahi/avahi/releases/download/${version}/avahi-${version.major}.${version.minor}.tar.gz
+    md5hash: 229c6aa30674fc43c202b22c5f8c2be7
+
+build:
+  method: OUT_OF_SOURCE
+
+  prepare: |
+    cd "$SOURCE"
+    touch aclocal.m4
+    touch Makefile.in
+
+  build_system:
+    type: autotools
+
+    config_args:
+      - --prefix=/usr
+      - --with-distro=none
+      - --disable-qt5
+      - --disable-gtk
+      - --disable-gtk3
+      - --disable-python
+      - --disable-mono
+      - --disable-monodoc
+      - --disable-introspection

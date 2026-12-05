@@ -1,0 +1,56 @@
+name: sway
+homepage: https://swaywm.org/
+license:
+  - MIT
+description: i3-compatible Wayland compositor.
+
+version: '1.12'
+
+version_source:
+  type: github
+  repo: swaywm/sway
+
+dependencies:
+  required:
+    - wlroots
+    - wayland
+    - wayland-protocols
+    - libinput
+    - libxkbcommon
+    - pangocairo
+    - cairo
+    - json-c
+    - pcre2
+    - libdrm
+    - xwayland
+    - gdk-pixbuf
+
+  optional:
+    - bash-completion
+
+  build:
+    - wlroots
+    - wayland
+    - wayland-protocols
+    - libinput
+    - libxkbcommon
+    - pangocairo
+    - cairo
+    - json-c
+    - pcre2
+
+sources:
+  - type: tarball
+    name: sway
+    url: https://github.com/swaywm/sway/archive/refs/tags/${version}.tar.gz
+    md5hash: 4fd5fbef5ed4b40cf432504047cd32b2
+
+build:
+  method: OUT_OF_SOURCE
+
+  build_system:
+    type: meson
+
+    config_args:
+      - --prefix=/usr
+      - -Dman-pages=disabled

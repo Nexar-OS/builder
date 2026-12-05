@@ -41,6 +41,9 @@ build:
     touch aclocal.m4
     touch Makefile.in
 
+    # Propagate D-BUS dependency
+    find . -name "avahi-client.pc.in" -exec sed -i '/^Libs:/i Requires.private: dbus-1' {} \;
+
   build_system:
     type: autotools
 

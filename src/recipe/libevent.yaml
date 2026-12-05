@@ -1,0 +1,26 @@
+name: libevent
+homepage: https://github.com/libevent/libevent/
+license:
+  - BSD-3-Clause
+description: Event notification library.
+
+version: release-2.1.13-stable
+
+version_source:
+  type: github
+  repo: libevent/libevent
+
+sources:
+  - type: tarball
+    name: libevent
+    url: https://github.com/libevent/libevent/releases/download/${version}/libevent-${version.major}.${version.minor}.${version.patch}-stable.tar.gz
+    md5hash: eaa0bd3472b5d6a52ac6b9e0b7418b03
+
+build:
+  method: OUT_OF_SOURCE
+
+  build_system:
+    type: autotools
+
+    config_args:
+      - --prefix=/usr

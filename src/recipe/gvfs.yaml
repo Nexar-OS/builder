@@ -1,0 +1,61 @@
+name: gvfs
+homepage: https://github.com/GNOME/gvfs/
+license:
+  - LGPL-2.1-or-later
+description: Virtual filesystem and remote storage backend.
+
+version: 1.62.0
+
+version_source:
+  type: github
+  repo: GNOME/gvfs
+  identifier: tags
+  note_filter: ''
+
+dependencies:
+  required:
+    - glib
+    - dbus
+    - libgcrypt
+    - gsettings-desktop-schemas
+    - gcr
+    - libsoup
+    - avahi
+    - udisks2
+
+  build:
+    - glib
+    - dbus
+    - gsettings-desktop-schemas
+    - libgcrypt
+    - gcr
+    - libsoup
+    - avahi
+    - udisks2
+
+sources:
+  - type: tarball
+    name: gvfs
+    url: https://github.com/GNOME/gvfs/archive/refs/tags/${version}.tar.gz
+    md5hash: 43d7c8f4aaf1c0bdcd02a5e9b346e824
+
+build:
+  method: OUT_OF_SOURCE
+
+  build_system:
+    type: meson
+
+    config_args:
+      - --prefix=/usr
+      - -Dman=false
+      - -Dfuse=false
+      - -Dafc=false
+      - -Dgoa=false
+      - -Dkeyring=false
+      - -Dbluray=false
+      - -Dsmb=false
+      - -Dcdda=false
+      - -Donedrive=false
+      - -Dgphoto2=false
+      - -Dmtp=false
+      - -Dnfs=false

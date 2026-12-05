@@ -1,0 +1,30 @@
+name: libdaemon
+homepage: https://0pointer.de/lennart/projects/libdaemon/
+license:
+  - LGPL-2.1-or-later
+description: Lightweight C library that simplifies writing UNIX daemons.
+
+version: '0.14'
+
+version_source:
+  type: web
+  url: https://0pointer.de/lennart/projects/libdaemon/
+  regex: libdaemon\-(?P<version>[0-9][A-Za-z0-9._+-]*)\.tar\.gz
+
+sources:
+  - type: tarball
+    name: libdaemon
+    url: https://0pointer.de/lennart/projects/libdaemon/libdaemon-${version}.tar.gz
+    md5hash: 509dc27107c21bcd9fbf2f95f5669563
+
+build:
+  method: OUT_OF_SOURCE
+
+  env:
+    ac_cv_func_setpgrp_void: "yes"
+
+  build_system:
+    type: autotools
+
+    config_args:
+      - --prefix=/usr

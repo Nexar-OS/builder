@@ -71,13 +71,20 @@ build:
       seatd &
     fi
 
-    export WAYLAND_DISPLAY=wayland-0
+    ldconfig
+
+    unset WAYLAND_DISPLAY
     export XDG_RUNTIME_DIR="/run/user/$(id -u)"
     mkdir -p "$XDG_RUNTIME_DIR"
     chmod 700 "$XDG_RUNTIME_DIR"
 
     loadkeys us
 
-    exec sway
+
+    # On VMs, hardware cursor rendering causes bugs flipping the cursor upside down
+    # don't ask me how they managed to do that...
+    export WLR_NO_HARDWARE_CURSORS=1
+
+    sway
     EOF
     chmod +x "$DESTDIR/usr/bin/start-sway"

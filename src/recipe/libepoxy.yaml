@@ -22,6 +22,11 @@ dependencies:
   required:
     - libx11
     - libxext
+    - mesa
+  
+  build:
+    - libx11
+    - mesa
   
   optional:
     - wayland

@@ -1,0 +1,58 @@
+name: libsoup
+homepage: http://download.gnome.org/sources/libsoup
+license:
+  - LGPL-2.1-or-later
+description: HTTP client/server library for GNOME.
+
+version: '3.8.1'
+
+version_source:
+  type: nested
+
+  parent:
+    type: web
+    url: https://download.gnome.org/sources/libsoup/
+    regex: (?P<version>[0-9][A-Za-z0-9._+-]*)/
+
+  child:
+    type: web
+    url: https://download.gnome.org/sources/libsoup/{version}/
+    regex: libsoup-(?P<version>[0-9][A-Za-z0-9._+-]*)\.tar\.xz
+
+dependencies:
+  required:
+    - nghttp2
+    - libxml2
+    - glib
+    - sqlite3
+
+  build:
+    - nghttp2
+    - libxml2
+    - glib
+    - sqlite3
+  
+  host:
+    - gobject-introspection
+
+sources:
+  - type: tarball
+    name: libsoup
+    url: https://download.gnome.org/sources/libsoup/${version.major}.${version.minor}/libsoup-${version}.tar.xz
+    md5hash: 73cef9a71f0c009d30ea47d78f310d15
+
+build:
+  method: OUT_OF_SOURCE
+
+  prepare: |
+    cd "$SOURCE"
+    meson subprojects download
+
+  build_system:
+    type: meson
+
+    additional_binaries:
+      - g-ir-scanner = '${host_tools}/usr/bin/g-ir-scanner'
+
+    config_args:
+      - --prefix=/usr

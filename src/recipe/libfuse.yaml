@@ -1,0 +1,26 @@
+name: libfuse
+homepage: https://github.com/libfuse/libfuse/
+license:
+  - LGPL-2.1-or-later
+description: The reference implementation of the FUSE interface.
+
+version: fuse-3.18.3
+
+version_source:
+  type: github
+  repo: libfuse/libfuse
+
+sources:
+  - type: tarball
+    name: libfuse
+    url: https://github.com/libfuse/libfuse/archive/refs/tags/${version}.tar.gz
+    md5hash: 2f0e23f17bf369af03b7eac19a299591
+
+build:
+  method: OUT_OF_SOURCE
+
+  build_system:
+    type: meson
+
+    config_args:
+      - --prefix=/usr

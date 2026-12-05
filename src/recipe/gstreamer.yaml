@@ -1,0 +1,48 @@
+name: gstreamer
+homepage: https://gitlab.freedesktop.org//gstreamer/gstreamer/
+license:
+  - LGPL-2.1-or-later
+description: Open-Source multimedia framework.
+
+version: 1.29.2
+
+version_source:
+  type: gitlab
+  repo: gstreamer/gstreamer
+  base_url: https://gitlab.freedesktop.org/
+  identifier: repository/tags
+
+dependencies:
+  required:
+    - glib
+    - libffi
+    - zlib
+    - alsa-lib
+    - pipewire
+    - wayland-protocols
+
+  build:
+    - glib
+    - libffi
+    - zlib
+    - pipewire
+    - alsa-lib
+    - wayland-protocols
+
+sources:
+  - type: tarball
+    name: gstreamer
+    url: https://gitlab.freedesktop.org//gstreamer/gstreamer/-/archive/${version}/gstreamer-${version}.tar.gz
+    md5hash: 87aca17a6815d01c50e6772ba0ab1e1c
+
+build:
+  method: OUT_OF_SOURCE
+
+  build_system:
+    type: meson
+    use_pkgconf_wrapper: false
+
+    config_args:
+      - --prefix=/usr
+      - -Dexamples=disabled
+      - -Dtests=disabled

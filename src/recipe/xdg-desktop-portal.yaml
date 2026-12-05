@@ -1,0 +1,44 @@
+name: xdg-desktop-portal
+homepage: https://flatpak.github.io/xdg-desktop-portal/docs/
+license:
+  - LGPL-2.1-or-later
+description: Desktop portal API for sandboxed applications.
+
+version: 1.22.1
+
+version_source:
+  type: github
+  repo: flatpak/xdg-desktop-portal
+
+dependencies:
+  required:
+    - glib
+    - dbus
+    - pipewire
+    - gdk-pixbuf
+    - libfuse
+    - gstreamer
+
+  build:
+    - glib
+    - dbus
+    - pipewire
+    - gdk-pixbuf
+    - libfuse
+    - gstreamer
+
+sources:
+  - type: tarball
+    name: xdg-desktop-portal
+    url: https://github.com/flatpak/xdg-desktop-portal/archive/refs/tags/${version}.tar.gz
+    md5hash: 0262d10facd1ead283d04469b1144d2f
+
+build:
+  method: OUT_OF_SOURCE
+
+  build_system:
+    type: meson
+
+    config_args:
+      - --prefix=/usr
+      - -Dtests=disabled

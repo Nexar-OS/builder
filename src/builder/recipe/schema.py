@@ -83,6 +83,15 @@ class TarballSourceSchema(Schema):
     md5hash: str | None = None
     strip_top_level: bool = True
 
+class GitSourceSchema(Schema):
+    type: Literal["git"]
+    name: str
+    url: str
+    branch: str | None = None
+    commit: str | None = None
+    depth: int | None = None
+    dest_name: str | None = None
+
 SourceSchema = Annotated[
     Union[FileSourceSchema, TarballSourceSchema],
     Field(discriminator="type")

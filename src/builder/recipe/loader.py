@@ -124,7 +124,8 @@ def load_source_from_schema(schema: SourceSchema) -> Source:
 
     return _load_class_from_schema(schema, {
         TarballSourceSchema: TarballSource,
-        FileSourceSchema: FileSource
+        FileSourceSchema: FileSource,
+        GitSourceSchema: GitSource,
     })
 
 def load_build_system_from_schema(schema: BuildSystemSchema) -> BuildSystem:

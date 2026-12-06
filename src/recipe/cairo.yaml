@@ -12,12 +12,16 @@ version_source:
   regex: cairo\-(?P<version>[0-9][A-Za-z0-9._+-]*)\.tar\.xz
 
 dependencies:
+  required:
+    - fontconfig
+
   build:
     - bzip2
     - glib
     - libx11
     - libxext
     - libxrender
+    - fontconfig
 
 sources:
   - type: tarball
@@ -34,3 +38,4 @@ build:
     config_args:
       - --prefix=/usr
       - -Dxlib=enabled
+      - -Dfontconfig=enabled

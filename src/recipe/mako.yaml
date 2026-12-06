@@ -15,12 +15,14 @@ dependencies:
     - cairo
     - pangocairo
     - gdk-pixbuf
+    - libnotify
 
   build:
     - wayland
     - cairo
     - pangocairo
     - gdk-pixbuf
+    - libnotify
 
 sources:
   - type: tarball

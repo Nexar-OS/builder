@@ -1,0 +1,84 @@
+name: greetd
+homepage: https://github.com/kennylevinsen/greetd/
+license:
+  - GPL-3.0-or-later
+description: A minimal and flexible login manager daemon.
+
+version: 0.10.3
+
+version_source:
+  type: github
+  repo: kennylevinsen/greetd
+  identifier: tags
+
+dependencies:
+  required:
+    - linux-pam
+
+  build:
+    - linux-pam
+
+sources:
+  - type: tarball
+    name: greetd
+    url: https://github.com/kennylevinsen/greetd/archive/refs/tags/${version}.tar.gz
+    md5hash: 72ed0ce68d0cd22911d486e4e407c733
+
+build:
+  method: IN_SOURCE
+
+  build_system:
+    type: custom
+
+    build: |
+      cd "$BUILD"
+      cargo build --release --locked
+    
+    install: |
+      # Install binaries
+      install -Dm755 "$BUILD/target/release/greetd" \
+        "$DESTDIR/usr/bin/greetd"
+      
+      install -Dm755 "$BUILD/target/release/agreety" \
+        "$DESTDIR/usr/bin/agreety"
+
+      install -Dm644 "$SOURCE/greetd.service" \
+        "$DESTDIR/usr/lib/systemd/system/greetd.service"
+      
+      install -Dm644 "$SOURCE/config.toml" \
+        "$DESTDIR/etc/greetd/config.toml"
+      
+      # Create sys-user
+      mkdir -p "$DESTDIR/usr/lib/sysusers.d"
+      cat > "$DESTDIR/usr/lib/sysusers.d/greetd.conf" <<'EOF'
+      u greeter - "greetd greeter" /var/lib/greetd
+      EOF
+
+      # Enable service
+      mkdir -p "$DESTDIR/etc/systemd/system/graphical.target.wants"
+      
+      ln -sf /usr/lib/systemd/system/greetd.service \
+        "$DESTDIR/etc/systemd/system/graphical.target.wants/display-manager.service"
+
+  
+  post_install: |
+    mkdir -p "$DESTDIR/etc/pam.d"
+
+    cat > "$DESTDIR/etc/pam.d/greetd" <<'EOF'
+    #%PAM-1.0
+    auth            requisite       pam_nologin.so
+    auth            required        pam_unix.so
+    account         required        pam_unix.so
+    session         required        pam_unix.so
+    session         optional        pam_systemd.so
+    password        required        pam_unix.so
+    EOF
+
+    cat > "$DESTDIR/etc/pam.d/greetd-greeter" <<'EOF'
+    #%PAM-1.0
+    auth            required        pam_permit.so
+    account         required        pam_permit.so
+    password        required        pam_deny.so
+    session         required        pam_unix.so
+    session         optional        pam_systemd.so
+    EOF

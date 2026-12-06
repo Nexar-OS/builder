@@ -1,0 +1,49 @@
+name: tuigreet
+homepage: https://github.com/tuigreet/tuigreet/
+license:
+  - GPL-3.0-or-later
+description: Stylish graphical console greeter for greetd.
+
+version: 0.11.2
+
+version_source:
+  type: github
+  repo: tuigreet/tuigreet
+
+dependencies:
+  required:
+    - greetd
+
+sources:
+  - type: tarball
+    name: tuigreet
+    url: https://github.com/tuigreet/tuigreet/archive/refs/tags/${version}.tar.gz
+    md5hash: ba1b04d5f9888a2b98b749897f08e2e2
+
+build:
+  method: IN_SOURCE
+
+  build_system:
+    type: custom
+
+    build: |
+      cd "$BUILD"
+      export CARGO_HTTP_MULTIPLEXING=false
+      cargo fetch --locked
+      cargo build --release --locked --offline
+    
+    install: |
+      install -Dm755 "$BUILD/target/release/tuigreet" \
+        "$DESTDIR/usr/bin/tuigreet"
+  
+  post_install: |
+    # Install greetd configuration
+    mkdir -p "$DESTDIR/etc/greetd"
+    cat > "$DESTDIR/etc/greetd/config.toml" <<'EOF'
+    [terminal]
+    vt = 1
+
+    [default_session]
+    command = "tuigreet --time --cmd /bin/sh"
+    user = "greeter"
+    EOF

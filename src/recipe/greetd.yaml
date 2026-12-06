@@ -66,7 +66,8 @@ build:
       u greeter - "greetd greeter" /var/lib/greetd
       EOF
 
-      mkdir -p "$DESTDIR/usr/lib/tmpfiles.d/greetd.conf" <<'EOF'
+      mkdir -p "$DESTDIR/usr/lib/tmpfiles.d"
+      cat > "$DESTDIR/usr/lib/tmpfiles.d/greetd.conf" <<'EOF'
       d /var/lib/greetd 0750 greeter greeter -
       EOF
 

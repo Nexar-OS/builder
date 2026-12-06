@@ -18,6 +18,8 @@ dependencies:
     - cairo
     - pangocairo
     - gdk-pixbuf
+    - shared-mime-info
+    - at-spi2-core
 
   optional:
     - wayland-protocols

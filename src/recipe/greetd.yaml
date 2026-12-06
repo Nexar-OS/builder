@@ -45,19 +45,38 @@ build:
       install -Dm644 "$SOURCE/greetd.service" \
         "$DESTDIR/usr/lib/systemd/system/greetd.service"
       
-      install -Dm644 "$SOURCE/config.toml" \
-        "$DESTDIR/etc/greetd/config.toml"
-      
-      # Create sys-user
+      # Install greetd configuration
+      mkdir -p "$DESTDIR/etc/greetd"
+      cat > "$DESTDIR/etc/greetd/config.toml" <<'EOF'
+      [terminal]
+      vt = 1
+
+      [default_session]
+      command = "agreety --cmd /bin/sh"
+      user = "greeter"
+      EOF
+
+      chmod 755 "$DESTDIR/greetd"
+      chmod 644 "$DESTDIR/etc/greetd/config.toml"
+
+      # Create greeter system user
       mkdir -p "$DESTDIR/usr/lib/sysusers.d"
+      
       cat > "$DESTDIR/usr/lib/sysusers.d/greetd.conf" <<'EOF'
       u greeter - "greetd greeter" /var/lib/greetd
       EOF
 
-      # Enable service
+      mkdir -p "$DESTDIR/usr/lib/tmpfiles.d/greetd.conf" <<'EOF'
+      d /var/lib/greetd 0750 greeter greeter -
+      EOF
+
+      # Enable display manager
       mkdir -p "$DESTDIR/etc/systemd/system/graphical.target.wants"
-      
-      ln -sf /usr/lib/systemd/system/greetd.service \
+
+      ln -sfn /usr/lib/systemd/system/greetd.service \
+        "$DESTDIR/etc/systemd/system/display-manager.service"
+
+      ln -sfn /usr/lib/systemd/system/greetd.service \
         "$DESTDIR/etc/systemd/system/graphical.target.wants/display-manager.service"
 
   

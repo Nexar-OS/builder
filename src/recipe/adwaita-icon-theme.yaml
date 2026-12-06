@@ -1,0 +1,28 @@
+name: adwaita-icon-theme
+homepage: https://github.com/GNOME/adwaita-icon-theme/
+license:
+  - LGPL-3.0-or-later
+description: empty
+
+version: '51.0'
+
+version_source:
+  type: github
+  repo: GNOME/adwaita-icon-theme
+  identifier: tags
+  note_filter: ''
+
+sources:
+  - type: tarball
+    name: adwaita-icon-theme
+    url: https://github.com/GNOME/adwaita-icon-theme/archive/refs/tags/${version}.tar.gz
+    md5hash: 09ec4a028428717a0c9db153b5de4227
+
+build:
+  method: OUT_OF_SOURCE
+
+  build_system:
+    type: meson
+
+    config_args:
+      - --prefix=/usr

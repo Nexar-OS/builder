@@ -9,6 +9,9 @@ dependencies:
   required:
     - core
     - sway
+    - dejavu-fonts
     - foot
+    - greetd
     - tuigreet
     - mako
+    - wofi

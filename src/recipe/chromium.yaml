@@ -1,0 +1,194 @@
+name: chromium
+homepage: https://chromium.googlesource.com/chromium/src/
+license:
+  - BSD-3-Clause
+description: open-source browser project that aims to build a safer, faster, and more
+  stable way for all users
+
+version: latest
+
+dependencies:
+  required:
+    - glibc
+    - nss
+    - dbus
+    - alsa-lib
+    - at-spi2-core
+    - libexpat
+    - libdrm
+    - mesa
+    - libxkbcommon
+    - wayland
+    - libxcb
+    - gtk3
+    - pangocairo
+    - cairo
+    - fontconfig
+    - freetype
+    - zlib
+    # - cups
+  
+  optional:
+    - pipewire
+  
+  build:
+    - glibc
+    - nss
+    - dbus
+    - alsa-lib
+    - at-spi2-core
+    - libexpat
+    - libdrm
+    - mesa
+    - libxkbcommon
+    - wayland
+    - libxcb
+    - gtk3
+    - pangocairo
+    - cairo
+    - fontconfig
+    - freetype
+    - zlib
+    # - cups
+  
+  host:
+    - python3
+
+sources:
+  - type: git
+    name: depot_tools
+    url: https://chromium.googlesource.com/chromium/tools/depot_tools.git
+    depth: 1
+  
+  - type: file
+    name: chromium.desktop
+    url: file://chromium/chromium.desktop
+
+build:
+  method: OUT_OF_SOURCE
+
+  build_system:
+    type: custom
+
+    prepare: |
+      # Add depot tools to path
+      export DEPOT_TOOLS="$SOURCE/depot_tools"
+      export PATH="$DEPOT_TOOLS:$PATH"
+      
+      # Prepare git environmnt
+      export GIT_CONFIG_COUNT=1
+      export GIT_CONFIG_KEY_0=core.compression
+      export GIT_CONFIG_VALUE_0=1
+
+      # Fetch source
+      cd "$BUILD"
+      fetch --nohooks --no-history chromium
+
+      # Tell gclient to only target linux
+      cat >> .gclient <<'EOF'
+
+      target_os = ["linux"]
+      EOF
+
+      # Sync Linux deps
+      gclient sync --no-history --nohooks
+
+      # Run hooks
+      cd "$BUILD/src"
+      gclient runhooks
+
+      # Prepare build
+      cd "$BUILD/src"
+      mkdir -p "out/Release"
+
+      case "${target.arch}" in
+        x86_64)
+          C_ARCH="x64"
+          ;;
+        aarch64)
+          C_ARCH="arm64"
+          ;;
+        armv7)
+          C_ARCH="arm"
+          ;;
+        "RISC-V 64")
+          C_ARCH="riscv64"
+          ;;
+        *)
+          echo "Unsupported target arch: ${target.arch}" >&2
+          exit 1
+          ;;
+      esac
+
+      cat > out/Release/args.gn <<EOF
+      is_debug = false
+      is_official_build = true
+      is_component_build = false
+
+      # No debug symbols
+      symbol_level = 0
+      blink_symbol_level = 0
+      v8_symbol_level = 0
+
+      # Architecture
+      target_os = "linux"
+      target_cpu = "${C_ARCH}"
+
+      # Wayland
+      use_ozone = true
+      ozone_platform_wayland = true
+
+      # Unbranded
+      is_chrome_branded = false
+
+      chrome_pgo_phase = 0
+      EOF
+
+      gn gen out/Release
+    
+    build: |
+      cd "$BUILD/src"
+
+      export DEPOT_TOOLS="$SOURCE/depot_tools"
+      export PATH="$DEPOT_TOOLS:$PATH"
+
+      autoninja -C out/Release chrome
+    
+    install: |
+      export DEPOT_TOOLS="$SOURCE/depot_tools"
+      export PATH="$DEPOT_TOOLS:$PATH"
+
+      SRC="$BUILD/src"
+      OUT="$SRC/out/Release"
+      APPDIR="$DESTDIR/usr/lib/chromium"
+
+      # Generate runtime dependency manifest
+      cd "$SRC"
+      gn desc "$OUT" //chrome:chrome runtime_deps \
+        > "$BUILD/chromium-runtime-deps"
+      
+      # Install all runtime files
+      mkdir -p "$APPDIR"
+
+      cd "$OUT"
+
+      while IFS= read -r file; do
+        [ -n "$file" ] || continue
+        [ -e "$file" ] || continue
+
+        cp -a --parents -- "$file" "$APPDIR"
+      done < "$BUILD/chromium-runtime-deps"
+
+      # Install launcher
+      mkdir -p "$DESTDIR/usr/bin"
+
+      cat > "$DESTDIR/usr/bin/chromium" <<'EOF'
+      #!/bin/sh
+      exec /usr/lib/chromium/chrome --ozone-platform=wayland "$@"
+      EOF
+
+      chmod 755 "$DESTDIR/usr/bin/chromium"
+
+      # Install desktop entry
+      mkdir -p "$DESTDIR/usr/share/applications"
+      cp "$SOURCE/chromium.desktop" "$DESTDIR/usr/share/applications/chromium.desktop"

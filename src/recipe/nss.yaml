@@ -16,6 +16,7 @@ dependencies:
     - nspr
     - bash
     - zlib
+    - sqlite3
   
   build:
     - nspr

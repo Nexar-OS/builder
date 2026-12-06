@@ -1,0 +1,15 @@
+name: profile-sway
+homepage: None
+license: None
+description: A sway desktop profile.
+
+version: "1.0"
+
+dependencies:
+  required:
+    - core
+    - sway
+    - foot
+    - tuigreet
+    - mako
+    - 

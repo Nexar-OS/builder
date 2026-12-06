@@ -70,3 +70,15 @@ build:
       - -Dnm_cloud_setup=false
       - -Dnbft=false
       - -Dman=false
+  
+  post_install: |
+    cat > "$DESTDIR/etc/NetworkManager/conf.d/10-dns.conf" <<'EOF'
+    [main]
+    dns=default
+    rc-manager=file
+    EOF
+
+    # Enable networkmanager
+    mkdir -p "$DESTDIR/etc/systemd/system/multi-user.target.wants"
+    ln -sf /usr/lib/systemd/system/NetworkManager.service \
+      "$DESTDIR/etc/systemd/system/multi-user.target.wants/NetworkManager.service"

@@ -30,3 +30,4 @@ build:
 
     config_args:
       - --prefix=/usr
+      - -Dupdate-mimedb=true

@@ -48,6 +48,19 @@ build:
       ./scripts/config --enable CONFIG_DRM_FBDEV_EMULATION
       ./scripts/config --enable CONFIG_FRAMEBUFFER_CONSOLE
 
+      # Namespace support
+      ./scripts/config --enable CONFIG_NAMESPACES
+      ./scripts/config --enable CONFIG_UTS_NS
+      ./scripts/config --enable CONFIG_IPC_NS
+      ./scripts/config --enable CONFIG_PID_NS
+      ./scripts/config --enable CONFIG_NET_NS
+      ./scripts/config --enable CONFIG_USER_NS
+
+      # Seccomp sandbox support
+      ./scripts/config --enable CONFIG_SECCOMP
+      ./scripts/config --enable CONFIG_SECCOMP_FILTER
+
+
       make \
         ARCH=${target.kernel_arch} \
         CROSS_COMPILE=${target.triple}- \

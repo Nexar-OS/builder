@@ -1,0 +1,42 @@
+name: wofi
+homepage: https://github.com/SimplyCEO/wofi/
+license:
+  - GPL-3.0-or-later
+description: Wofi is a launcher for wlroots based wayland compositors.
+
+version: v1.4.1
+
+version_source:
+  type: github
+  repo: SimplyCEO/wofi
+  identifier: tags
+
+dependencies:
+  required:
+    - gtk3
+    - wayland
+    - cairo
+    - pangocairo
+    - gdk-pixbuf
+
+  optional:
+    - wayland-protocols
+
+  build:
+    - gtk3
+    - wayland
+
+sources:
+  - type: tarball
+    name: wofi
+    url: https://github.com/SimplyCEO/wofi/archive/refs/tags/${version}.tar.gz
+    md5hash: 8c9b25f0cea1858982f3c59ba88de0e4
+
+build:
+  method: OUT_OF_SOURCE
+
+  build_system:
+    type: meson
+
+    config_args:
+      - --prefix=/usr

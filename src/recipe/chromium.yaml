@@ -26,7 +26,7 @@ dependencies:
     - fontconfig
     - freetype
     - zlib
-    # - cups
+    - cups
   
   optional:
     - pipewire
@@ -49,7 +49,7 @@ dependencies:
     - fontconfig
     - freetype
     - zlib
-    # - cups
+    - cups
   
   host:
     - python3

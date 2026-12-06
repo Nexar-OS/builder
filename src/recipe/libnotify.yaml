@@ -1,0 +1,43 @@
+name: libnotify
+homepage: https://github.com/GNOME/libnotify/
+license:
+  - LGPL-2.1-or-later
+description: Library for sending desktop notifications.
+
+version: 0.8.9
+
+version_source:
+  type: github
+  repo: GNOME/libnotify
+  identifier: tags
+
+dependencies:
+  required:
+    - gdk-pixbuf
+
+  build:
+    - gdk-pixbuf
+  
+  host:
+    - gobject-introspection
+
+sources:
+  - type: tarball
+    name: libnotify
+    url: https://github.com/GNOME/libnotify/archive/refs/tags/${version}.tar.gz
+    md5hash: e18554897debfa7203b6b4172e1d16ef
+
+build:
+  method: OUT_OF_SOURCE
+
+  build_system:
+    type: meson
+
+    additional_binaries:
+      - g-ir-scanner = '${host_tools}/usr/bin/g-ir-scanner'
+
+    config_args:
+      - --prefix=/usr
+      - -Dgtk_doc=false
+      - -Dman=false
+      - -Dtests=false

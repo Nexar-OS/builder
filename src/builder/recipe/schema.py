@@ -93,7 +93,7 @@ class GitSourceSchema(Schema):
     dest_name: str | None = None
 
 SourceSchema = Annotated[
-    Union[FileSourceSchema, TarballSourceSchema],
+    Union[FileSourceSchema, TarballSourceSchema, GitSourceSchema],
     Field(discriminator="type")
 ]
 

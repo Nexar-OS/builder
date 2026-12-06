@@ -15,16 +15,15 @@ dependencies:
   required:
     - libpng
     - libjpeg
+    - libwebp
     - glib
     - shared-mime-info
-
-  optional:
-    - libjpeg
-    - libwebp
 
   build:
     - glib
     - libpng
+    - libjpeg
+    - libwebp
     - shared-mime-info
 
 sources:
@@ -45,3 +44,6 @@ build:
       - -Dgtk_doc=false
       - -Dglycin=disabled
       - -Dman=false
+      - -Djpeg=enabled
+      - -Dpng=enabled
+      - -Dbuiltin_loaders=png,jpeg

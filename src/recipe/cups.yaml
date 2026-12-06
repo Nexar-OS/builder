@@ -1,0 +1,45 @@
+name: cups
+homepage: https://github.com/openprinting/cups/
+license:
+  - Apache-2.0
+description: The Common UNIX Printing System
+
+version: v2.4.20
+
+version_source:
+  type: github
+  repo: openprinting/cups
+
+dependencies:
+  required:
+    - avahi
+    - zlib
+    - openssl
+    - libusb
+    - glibc
+    - linux-pam
+
+  build:
+    - zlib
+    - avahi
+    - openssl
+    - libusb
+    - linux-pam
+
+sources:
+  - type: tarball
+    name: cups
+    url: https://github.com/openprinting/cups/archive/refs/tags/${version}.tar.gz
+    md5hash: e3c09cfe9f2e40ff64d19e9060b70a82
+
+build:
+  method: IN_SOURCE
+
+  build_system:
+    type: autotools
+
+    config_args:
+      - --prefix=/usr
+      - --sysconfdir=/etc
+      - --with-tls
+      - --enable-libusb

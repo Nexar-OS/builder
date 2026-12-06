@@ -1,0 +1,38 @@
+name: mako
+homepage: https://github.com/emersion/mako/
+license: unknown
+description: A lightweight Wayland notification daemon.
+
+version: v1.11.0
+
+version_source:
+  type: github
+  repo: emersion/mako
+
+dependencies:
+  required:
+    - wayland
+    - cairo
+    - pangocairo
+    - gdk-pixbuf
+
+  build:
+    - wayland
+    - cairo
+    - pangocairo
+    - gdk-pixbuf
+
+sources:
+  - type: tarball
+    name: mako
+    url: https://github.com/emersion/mako/archive/refs/tags/${version}.tar.gz
+    md5hash: 223f8bc0d4fb27aaad8b7f85c603396b
+
+build:
+  method: OUT_OF_SOURCE
+
+  build_system:
+    type: meson
+
+    config_args:
+      - --prefix=/usr

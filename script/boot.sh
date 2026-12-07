@@ -48,7 +48,9 @@ sh script/umount.sh
 echo ">> Booting..."
 cp /usr/share/edk2/x64/OVMF_VARS.4m.fd build/OVMF_VARS.fd
 qemu-system-x86_64 \
-    -machine q35 \
+    -machine q35,accel=kvm \
+    -cpu host \
+    -smp 4 \
     -m 8G \
     -drive file=build/disk.img,format=raw,if=virtio \
     -drive if=pflash,format=raw,readonly=on,file=/usr/share/edk2/x64/OVMF_CODE.4m.fd \

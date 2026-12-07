@@ -41,6 +41,23 @@ sudo sed -i "s|$ROOT_PART|/dev/vda2|g" "$MOUNT/boot/grub/grub.cfg"
 echo ">> Generating locale..."
 sudo chroot $MOUNT sh -c "locale-gen" &> /dev/null
 
+# Setup user
+echo ">> Setting up user..."
+sudo chroot $MOUNT sh -c "useradd owner" &> /dev/null
+sudo chroot $MOUNT sh -c "mkdir -p /home/owner && chown owner /home/owner" &> /dev/null
+PWHASH="$(openssl passwd -6 'test')"
+sudo chroot $MOUNT usermod -p "$PWHASH" owner &> /dev/null
+sudo chroot $MOUNT sh -c '
+    groupadd -f sudo
+    usermod -aG sudo owner
+    
+    mkdir -p /etc/sudoers.d
+    echo "%sudo ALL=(ALL:ALL) ALL" > /etc/sudoers.d/sudo
+    chmod 0440 /etc/sudoers.d/sudo
+
+    visudo -cf /etc/sudoers
+' &> /dev/null
+
 # Delete mount
 sh script/umount.sh
 

@@ -1,0 +1,63 @@
+name: icu
+homepage: https://icu.unicode.org/
+license:
+  - Unicode-3.0
+description: A set of C/C++ and Java libraries providing Unicode and Globalization
+  support
+
+version: release-79.1
+
+version_source:
+  type: github
+  repo: unicode-org/icu
+
+sources:
+  - type: tarball
+    name: icu
+    url: https://github.com/unicode-org/icu/releases/download/${version}/icu4c-${version.major}.${version.minor}-sources.tgz
+
+build:
+  method: OUT_OF_SOURCE
+
+  build_system:
+    type: autotools
+
+    prepare: |
+      cd "$BUILD"
+      
+      CONFIG_ARGS="
+      --prefix=/usr
+      --enable-shared
+      --enable-static
+      --disable-tests
+      --disable-samples
+      --with-data-packaging=archive
+      "
+
+      # Native HOST build: configure normally for native build.
+      if [ "$ROLE" != "HOST" ]; then
+        "$SOURCE/source/configure" $CONFIG_ARGS
+      
+      # Cross builds require their own "icu-native"
+      else
+        # First build native ICU tools.
+        mkdir -p "icu-native"
+        cd "icu-native"
+
+        "$SOURCE/source/configure" $CONFIG_ARGS
+        make -j${num_jobs}
+
+        # Now configure ICU for the target build
+        cd ..
+        "$SOURCE/source/configure" \
+          $CONFIG_ARGS \
+          --host="${target.triple}" \
+          --with-cross-build="$BUILD/icu-native"
+      fi
+    
+    build: |
+      make -j${num_jobs}
+    
+    install: |
+      cd "$BUILD"
+      make DESTDIR="$DESTDIR" install

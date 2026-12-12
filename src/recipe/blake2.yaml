@@ -1,0 +1,65 @@
+name: blake2
+homepage: https://www.blake2.net/
+license:
+  - CC0-1.0
+description: A cryptographic hash function faster than MD5, SHA-1, SHA-2, and SHA-3,
+  yet is at least as secure as the latest standard SHA-3
+
+version: '20190724'
+
+version_source:
+  type: github
+  repo: BLAKE2/BLAKE2
+  identifier: tags
+
+sources:
+  - type: tarball
+    name: blake2
+    url: https://github.com/BLAKE2/BLAKE2/archive/refs/tags/${version}.tar.gz
+    md5hash: ee86eb94e0242f044074dbce18136d8a
+
+build:
+  method: OUT_OF_SOURCE
+
+  prepare: |
+    mv $SOURCE/ref/* $BUILD/
+    cd "$BUILD"
+    make kat
+
+  build_system:
+    type: autotools
+    install_target: ""
+  
+  post_install: |
+    cd "$BUILD"
+
+    # Compile the implementations manually
+    "$CC" $CFLAGS -c "blake2s-ref.c" -o "$BUILD/blake2s.o"
+    "$CC" $CFLAGS -c "blake2b-ref.c" -o "$BUILD/blake2b.o"
+    "$CC" $CFLAGS -c "blake2sp-ref.c" -o "$BUILD/blake2sp.o"
+    "$CC" $CFLAGS -c "blake2bp-ref.c" -o "$BUILD/blake2bp.o"
+    "$CC" $CFLAGS -c "blake2xs-ref.c" -o "$BUILD/blake2xs.o"
+    "$CC" $CFLAGS -c "blake2xb-ref.c" -o "$BUILD/blake2xb.o"
+
+    # Generate static lib
+    "$AR" rcs "$BUILD/libblake2.a" \
+      "$BUILD/blake2s.o" \
+      "$BUILD/blake2b.o" \
+      "$BUILD/blake2sp.o" \
+      "$BUILD/blake2bp.o" \
+      "$BUILD/blake2xs.o" \
+      "$BUILD/blake2xb.o"
+    
+    # Install executables
+    install -D -m 755 "$BUILD/blake2s" "$DESTDIR/usr/bin/blake2s"
+    install -D -m 755 "$BUILD/blake2b" "$DESTDIR/usr/bin/blake2b"
+    install -D -m 755 "$BUILD/blake2sp" "$DESTDIR/usr/bin/blake2sp"
+    install -D -m 755 "$BUILD/blake2bp" "$DESTDIR/usr/bin/blake2bp"
+    install -D -m 755 "$BUILD/blake2xs" "$DESTDIR/usr/bin/blake2xs"
+    install -D -m 755 "$BUILD/blake2xb" "$DESTDIR/usr/bin/blake2xb"
+
+    # Install static library
+    install -D -m 644 "$BUILD/libblake2.a" "$DESTDIR/usr/lib/libblake2.a"
+
+    # Install headers
+    install -D -m 644 blake2.h "$DESTDIR/usr/include/blake2.h"

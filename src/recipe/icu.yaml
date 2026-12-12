@@ -19,41 +19,41 @@ sources:
 build:
   method: OUT_OF_SOURCE
 
+  prepare: |
+    cd "$BUILD"
+      
+    CONFIG_ARGS="
+    --prefix=/usr
+    --enable-shared
+    --enable-static
+    --disable-tests
+    --disable-samples
+    --with-data-packaging=archive
+    "
+
+    # Native HOST build: configure normally for native build.
+    if [ "$ROLE" != "HOST" ]; then
+      "$SOURCE/source/configure" $CONFIG_ARGS
+      
+    # Cross builds require their own "icu-native"
+    else
+      # First build native ICU tools.
+      mkdir -p "icu-native"
+      cd "icu-native"
+
+      "$SOURCE/source/configure" $CONFIG_ARGS
+      make -j${num_jobs}
+
+      # Now configure ICU for the target build
+      cd ..
+      "$SOURCE/source/configure" \
+        $CONFIG_ARGS \
+        --host="${target.triple}" \
+        --with-cross-build="$BUILD/icu-native"
+    fi
+
   build_system:
     type: autotools
-
-    prepare: |
-      cd "$BUILD"
-      
-      CONFIG_ARGS="
-      --prefix=/usr
-      --enable-shared
-      --enable-static
-      --disable-tests
-      --disable-samples
-      --with-data-packaging=archive
-      "
-
-      # Native HOST build: configure normally for native build.
-      if [ "$ROLE" != "HOST" ]; then
-        "$SOURCE/source/configure" $CONFIG_ARGS
-      
-      # Cross builds require their own "icu-native"
-      else
-        # First build native ICU tools.
-        mkdir -p "icu-native"
-        cd "icu-native"
-
-        "$SOURCE/source/configure" $CONFIG_ARGS
-        make -j${num_jobs}
-
-        # Now configure ICU for the target build
-        cd ..
-        "$SOURCE/source/configure" \
-          $CONFIG_ARGS \
-          --host="${target.triple}" \
-          --with-cross-build="$BUILD/icu-native"
-      fi
     
     build: |
       make -j${num_jobs}

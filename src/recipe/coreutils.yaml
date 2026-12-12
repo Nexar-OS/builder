@@ -28,6 +28,7 @@ build:
 
   build_system:
     type: autotools
+    disable_fakeroot: true
   
     config_args:
-      - "--prefix=/usr"
+      - --prefix=/usr

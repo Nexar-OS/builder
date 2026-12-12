@@ -36,3 +36,4 @@ build:
     config_args:
       - -DBUILD_SHARED_LIBS=ON
       - -DPCRE2_BUILD_PCRE2_8=ON
+      - -DPCRE2_BUILD_PCRE2_16=ON

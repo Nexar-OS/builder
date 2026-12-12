@@ -52,7 +52,15 @@ build:
     ln -sf ../ncurses.h "$DESTDIR"/usr/include/ncursesw/ncurses.h
     ln -sf ../termcap.h "$DESTDIR"/usr/include/ncursesw/termcap.h
 
-    # Create symlinks for wide-character libraries
+    # Ensure wide-character dev libraries have linker symlinks
+    for lib in form menu ncurses panel tinfo; do
+      if [ -e "$DESTDIR/usr/lib/lib${lib}w.so.6" ] && \
+         [ ! -e "$DESTDIR/usr/lib/lib${lib}w.so" ]; then
+        ln -sf "lib${lib}w.so.6" "$DESTDIR/usr/lib/lib${lib}w.so"
+      fi
+    done
+
+    # Create symlinks for narrow-character library names
     ln -sf libformw.so "$DESTDIR"/usr/lib/libform.so
     ln -sf libmenuw.so "$DESTDIR"/usr/lib/libmenu.so
     ln -sf libncursesw.so "$DESTDIR"/usr/lib/libncurses.so

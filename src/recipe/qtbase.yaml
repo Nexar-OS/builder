@@ -1,0 +1,73 @@
+name: qtbase
+homepage: https://github.com/qt/qtbase/
+license:
+  - LGPL-3.0-only
+  - GPL-2.0-only
+  - GPL-3.0-only
+description: Core Qt 6 libraries. Provides Core, Gui, Widgets, Network, ...
+
+version: v6.12.1
+
+version_source:
+  type: github
+  repo: qt/qtbase
+  identifier: tags
+  note_filter: ''
+
+dependencies:
+  build:
+    - icu
+    - openssl
+    - dbus
+    - libpng
+    - libjpeg
+    - libwebp
+    - freetype
+    - fontconfig
+    - harfbuzz
+    - glib
+    - wayland
+    - libxkbcommon
+    - libdrm
+    - mesa
+    - libxcb
+    - libx11
+    - libxext
+    - libxrender
+    - libxrandr
+    - libxi
+    - libxfixes
+    - double-conversion
+    - blake2
+    - libb2
+    - pcre2
+
+
+sources:
+  - type: tarball
+    name: qtbase
+    url: https://github.com/qt/qtbase/archive/refs/tags/${version}.tar.gz
+    md5hash: 4e769cc537c7182ffaa63421cd3dbbcd
+
+build:
+  method: OUT_OF_SOURCE
+
+  prepare: |
+    cd "$BUILD"
+    
+    "$SOURCE/configure" \
+      -prefix /usr \
+      -release \
+      -shared \
+      -opensource \
+      -confirm-license \
+      -nomake examples \
+      -nomake tests \
+      -icu \
+      -no-feature-gssapi \
+      -no-feature-system-textmarkdownreader
+
+  build_system:
+    type: cmake
+
+    

@@ -34,3 +34,4 @@ build:
       - --prefix=/usr
       - --enable-shared
       - --disable-static
+      - --disable-openmp

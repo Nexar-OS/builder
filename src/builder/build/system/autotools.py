@@ -13,7 +13,7 @@ class Autotools(BuildSystem):
         BuildSystem (_type_): _description_
     """
     skip_build: bool = False
-    install_target: str = "install"
+    install_target: str | None = "install"
     disable_fakeroot: bool = False
 
     def prepare(self, recipe: BuildRecipe, toolchain: Toolchain, source_dir: Path, build_dir: Path, dest_dir: Path|None = None) -> None:
@@ -123,6 +123,9 @@ class Autotools(BuildSystem):
             build_dir (Path): Directory containing the build output.
             dest_dir (Path | None, optional): Destination override. Defaults to None.
         """
+        if not self.install_target:
+            return
+
         cmd = [ toolchain.make ]
 
         if dest_dir:

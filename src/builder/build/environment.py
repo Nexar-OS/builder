@@ -305,7 +305,10 @@ class Environment:
         )
 
         variables["LD_LIBRARY_PATH"] = host_rpath
-        variables["LDFLAGS"] = f"-Wl,-rpath,{host_rpath}"
+        variables["LDFLAGS"] = (
+            f"-L{host_rpath.replace(os.pathsep, ' -L')} "
+            f"-Wl,-rpath,{host_rpath}"
+        )
 
         return cls(
             profile=EnvironmentProfile.HOST_TOOLS,

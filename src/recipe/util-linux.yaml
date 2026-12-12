@@ -51,12 +51,7 @@ build:
 
   build_system:
     type: autotools
-      
+
     config_args:
       - --prefix=/usr
       - --without-systemd
-
-
-    build_args:
-      - LIBS=-lncursesw -ltinfow
-      - CFLAGS=-fPIC

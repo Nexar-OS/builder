@@ -1,0 +1,29 @@
+name: double-conversion
+homepage: https://github.com/google/double-conversion/
+license:
+  - BSD-3-Clause
+description: Efficient binary-decimal and decimal-binary conversion routines for IEEE doubles.
+
+version: v3.4.0
+
+version_source:
+  type: github
+  repo: google/double-conversion
+
+sources:
+  - type: tarball
+    name: double-conversion
+    url: https://github.com/google/double-conversion/archive/refs/tags/${version}.tar.gz
+    md5hash: cb2e555c32614f680ba928e962dda9be
+
+build:
+  method: OUT_OF_SOURCE
+
+  build_system:
+    type: cmake
+
+    config_args:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DCMAKE_INSTALL_PREFIX=/usr
+      - -DBUILD_SHARED_LIBS=ON
+      - -DBUILD_TESTING=OFF

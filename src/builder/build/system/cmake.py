@@ -10,8 +10,53 @@ class CMake(BuildSystem):
     """Abstraction for the cmake build system."""
     generator: str | None = None
 
+    _toolchain_file: Path | None = None
+
+    def _is_crossbuild(self, recipe: BuildRecipe) -> bool:
+        return recipe.ctx.build_machine.triple != recipe.ctx.target_machine.triple
+
+    def _generate_toolchain_file(self, recipe: BuildRecipe, toolchain: Toolchain, build_dir: Path) -> Path:
+        sysroot = str(recipe.ctx.toolchain_sysroot)
+        settings = {
+            "CMAKE_SYSTEM_NAME": "Linux",
+            "CMAKE_SYSTEM_PROCESSOR": toolchain.target.triple.split("-")[0],
+            "CMAKE_C_COMPILER": toolchain.cc,
+            "CMAKE_CXX_COMPILER": toolchain.cxx,
+            "CMAKE_AR": toolchain.ar,
+            "CMAKE_RANLIB": toolchain.ranlib,
+            "CMAKE_STRIP": toolchain.strip,
+            "CMAKE_SYSROOT": sysroot,
+            "CMAKE_FINX_ROOT_PATH": sysroot,
+        }
+
+        lines = []
+        for key, value in settings.items():
+            value = str(value).replace("\\", "\\\\").replace('"', '\\"')
+            lines.append(f"set({key} \"{value}\")")
+        
+        lines.extend([
+            "",
+            'set(CMAKE_PREFIX_PATH "/usr")',
+            "",
+        ])
+
+        toolchain_file = build_dir / "toolchain.cmake"
+        toolchain_file.write_text(
+            "\n".join(lines),
+            encoding="utf-8"
+        )
+
+        return toolchain_file
+
     def prepare(self, recipe: BuildRecipe, toolchain: Toolchain, source_dir: Path, build_dir: Path, dest_dir: Path|None = None) -> None:
         build_dir.mkdir(exist_ok=True, parents=True)
+
+        if self._is_crossbuild(recipe):
+            self._toolchain_file = self._generate_toolchain_file(
+                recipe=recipe,
+                toolchain=toolchain,
+                build_dir=build_dir
+            )
 
     def configure(self,
                   recipe: BuildRecipe,
@@ -39,6 +84,11 @@ class CMake(BuildSystem):
         if self.generator:
             args.extend([ "-G", self.generator ])
         
+        if self._toolchain_file:
+            args.append(
+                f"-DCMAKE_TOOLCHAIN_FILE={self._toolchain_file}"
+            )
+
         args.extend(self.config_args or [])
         args.extend(config_args or [])
 

@@ -15,6 +15,33 @@ version_source:
   note_filter: ''
 
 dependencies:
+  required:
+    - icu
+    - openssl
+    - dbus
+    - libpng
+    - libjpeg
+    - libwebp
+    - freetype
+    - fontconfig
+    - harfbuzz
+    - glib
+    - wayland
+    - libxkbcommon
+    - libdrm
+    - mesa
+    - libxcb
+    - libx11
+    - libxext
+    - libxrender
+    - libxrandr
+    - libxi
+    - libxfixes
+    - double-conversion
+    - blake2
+    - libb2
+    - pcre2
+
   build:
     - icu
     - openssl

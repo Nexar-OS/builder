@@ -92,12 +92,15 @@ class BuildCommand(CLICommand):
 
         role: BuildRole = BuildRole.TARGET
         if self.role:
+            valid = False
             for b in list(BuildRole):
                 if b.name.lower() == self.role.lower():
+                    valid = True
                     role = b
                     break
             
-            error(f"Invalid build role '{self.role}'")
+            if not valid:
+                error(f"Invalid build role '{self.role}'")
 
         stage = Stage(
             ctx=ctx,

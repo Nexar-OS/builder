@@ -1,0 +1,36 @@
+name: libb2
+homepage: https://github.com/BLAKE2/libb2/
+license:
+  - CC0-1.0
+description: C library providing BLAKE2b, BLAKE2s, BLAKE2bp, BLAKE2sp
+
+version: v0.98.1
+
+version_source:
+  type: github
+  repo: BLAKE2/libb2
+
+sources:
+  - type: tarball
+    name: libb2
+    url: https://github.com/BLAKE2/libb2/archive/refs/tags/${version}.tar.gz
+    md5hash: 5ebe2eec2deeb9aedabd58d9cf91d92f
+
+build:
+  method: OUT_OF_SOURCE
+
+  prepare: |
+    cd "$SOURCE"
+    ./autogen.sh
+
+  env:
+    ax_cv_have_mmx_ext: "no"
+    ax_cv_gcc_x86_cpuid_0x00000001: "0:0:0:0"
+
+  build_system:
+    type: autotools
+
+    config_args:
+      - --prefix=/usr
+      - --enable-shared
+      - --disable-static

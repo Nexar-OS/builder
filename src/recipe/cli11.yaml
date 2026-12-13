@@ -1,0 +1,30 @@
+name: cli11
+homepage: https://github.com/cliutils/cli11/
+license:
+  - BSD-3-Clause
+description: Lightweight C++ command-line argument parsing library.
+
+version: v2.7.2
+
+version_source:
+  type: github
+  repo: cliutils/cli11
+
+sources:
+  - type: tarball
+    name: cli11
+    url: https://github.com/cliutils/cli11/archive/refs/tags/${version}.tar.gz
+    md5hash: 9db6d2ce9a570f0165f7a535662ab712
+
+build:
+  method: OUT_OF_SOURCE
+
+  build_system:
+    type: cmake
+
+    config_args:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DCMAKE_INSTALL_PREFIX=/usr
+      - -DCLI11_BUILD_TESTS=OFF
+      - -DCLI11_BUILD_EXAMPLES=OFF
+      - -DCLI11_INSTALL=ON

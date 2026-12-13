@@ -43,7 +43,7 @@ class CMake(BuildSystem):
             # Libraries, headers and packages must come from target.
             "CMAKE_FIND_ROOT_PATH_MODE_LIBRARY": "ONLY",
             "CMAKE_FIND_ROOT_PATH_MODE_INCLUDE": "ONLY",
-            "CMAKE_FIND_ROOT_PATH_MODE_PACKAGE": "ONLY",
+            "CMAKE_FIND_ROOT_PATH_MODE_PACKAGE": "BOTH",
 
             # Avoid accidentally finding packages from CMake's user registry.
             "CMAKE_FIND_USE_PACKAGE_REGISTRY": "FALSE",
@@ -106,8 +106,18 @@ class CMake(BuildSystem):
                 f"-DCMAKE_TOOLCHAIN_FILE={self._toolchain_file}"
             )
 
-        args.extend(self.config_args or [])
-        args.extend(config_args or [])
+        config_args = (self.config_args or []) + (config_args or [])
+
+        # Ensure cmake prefix
+        if not any(arg.startswith("-DCMAKE_PREFIX_PATH") for arg in config_args):
+            prefix = (
+                f"{recipe.ctx.toolchain_host_tools}/usr"
+                if recipe.build_role.name == "HOST" else
+                f"{recipe.ctx.toolchain_sysroot}/usr"
+            )
+            config_args.append(f"-DCMAKE_PREFIX_PATH={prefix}")
+
+        args.extend(config_args)
 
         recipe.shell.run(shlex.join(args), cwd=build_dir)
         

@@ -1,0 +1,52 @@
+name: qtwayland
+homepage: https://github.com/qt/qtwayland/
+license:
+  - LGPL-3.0-only
+  - GPL-3.0-only
+  - GPL-2.0-only
+description: A toolbox for making Qt based Wayland compositors
+
+version: v6.12.1
+
+version_source:
+  type: github
+  repo: qt/qtwayland
+  identifier: tags
+  note_filter: ''
+
+dependencies:
+  required:
+    - qtbase
+    - wayland
+    - libxkbcommon
+    - mesa
+
+  host:
+    - wayland-scanner
+
+  build:
+    - wayland
+    - wayland-protocols
+    - libxkbcommon
+    - qtdeclarative
+    - qtbase
+
+sources:
+  - type: tarball
+    name: qtwayland
+    url: https://github.com/qt/qtwayland/archive/refs/tags/${version}.tar.gz
+    md5hash: 5316673e83aa59374ee71ff7dfba710c
+
+build:
+  method: OUT_OF_SOURCE
+
+  build_system:
+    type: cmake
+
+    config_args:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DCMAKE_INSTALL_PREFIX=/usr
+      - -DBUILD_SHARED_LIBS=ON
+      - -DBUILD_TESTING=OFF
+      - -DCMAKE_PREFIX_PATH=${sysroot}/usr
+      - -DQT_HOST_PATH=${host_tools}/usr

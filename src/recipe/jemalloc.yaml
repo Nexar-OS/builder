@@ -1,0 +1,32 @@
+name: jemalloc
+homepage: https://github.com/jemalloc/jemalloc/
+license:
+  - BSD-2-Clause
+description: empty
+
+version: 5.4.0
+
+version_source:
+  type: github
+  repo: jemalloc/jemalloc
+
+sources:
+  - type: tarball
+    name: jemalloc
+    url: https://github.com/jemalloc/jemalloc/archive/refs/tags/${version}.tar.gz
+    md5hash: fede9c6e181c0f6849fc6a3eb59ed444
+
+build:
+  method: OUT_OF_SOURCE
+
+  prepare: |
+    cd "$SOURCE"
+    ./autogen.sh
+
+  build_system:
+    type: autotools
+
+    config_args:
+      - --prefix=/usr
+      - --enable-shared
+      - --disable-static

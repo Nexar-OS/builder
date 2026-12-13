@@ -1,0 +1,45 @@
+name: qtsvg
+homepage: https://github.com/qt/qtsvg/
+license:
+  - LGPL-3.0-only
+  - GPL-3.0-only
+  - GPL-2.0-only
+description: Qt module for rendering SVG images.
+
+version: v6.12.1
+
+version_source:
+  type: github
+  repo: qt/qtsvg
+  identifier: tags
+  note_filter: ''
+
+dependencies:
+  required:
+    - qtbase
+
+  build:
+    - qtbase
+  
+  host:
+    - qtbase
+
+sources:
+  - type: tarball
+    name: qtsvg
+    url: https://github.com/qt/qtsvg/archive/refs/tags/${version}.tar.gz
+    md5hash: 226703587ddbcfe9b8d1a47397f0b369
+
+build:
+  method: OUT_OF_SOURCE
+
+  build_system:
+    type: cmake
+
+    config_args:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DCMAKE_INSTALL_PREFIX=/usr
+      - -DBUILD_SHARED_LIBS=ON
+      - -DBUILD_TESTING=OFF
+      - -DCMAKE_PREFIX_PATH=${sysroot}/usr
+      - -DQT_HOST_PATH=${host_tools}/usr

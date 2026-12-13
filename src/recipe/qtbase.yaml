@@ -41,6 +41,10 @@ dependencies:
     - blake2
     - libb2
     - pcre2
+    - libinput
+  
+  optional:
+    - cups
 
   build:
     - icu
@@ -68,6 +72,8 @@ dependencies:
     - blake2
     - libb2
     - pcre2
+    - libinput
+    - cups
 
 
 sources:
@@ -96,5 +102,3 @@ build:
 
   build_system:
     type: cmake
-
-    

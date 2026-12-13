@@ -12,7 +12,8 @@ if TYPE_CHECKING:
 # and should never be built as host.
 _STRICTLY_NATIVE_RECIPES = (
     "kernel",
-    "glibc"
+    "glibc",
+    "linux-headers"
 )
 
 @dataclass

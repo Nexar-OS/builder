@@ -1,0 +1,47 @@
+name: qtdeclarative
+homepage: https://github.com/qt/qtdeclarative/
+license:
+  - LGPL-3.0-only
+  - GPL-3.0-only
+  - GPL-2.0-only
+description: Declarative UI framework providing QML, Qt Quick, animations and visual
+  components.
+
+version: v6.12.1
+
+version_source:
+  type: github
+  repo: qt/qtdeclarative
+  identifier: tags
+  note_filter: ''
+
+dependencies:
+  required:
+    - qtbase
+
+  build:
+    - qtbase
+  
+  host:
+    - qtbase
+    - qtdeclarative
+
+sources:
+  - type: tarball
+    name: qtdeclarative
+    url: https://github.com/qt/qtdeclarative/archive/refs/tags/${version}.tar.gz
+    md5hash: 5c2985a4511f9eeb74ba370b6ec689c9
+
+build:
+  method: OUT_OF_SOURCE
+
+  build_system:
+    type: cmake
+
+    config_args:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DCMAKE_INSTALL_PREFIX=/usr
+      - -DBUILD_SHARED_LIBS=ON
+      - -DBUILD_TESTING=OFF
+      - -DCMAKE_PREFIX_PATH=${sysroot}/usr
+      - -DQT_HOST_PATH=${host_tools}/usr

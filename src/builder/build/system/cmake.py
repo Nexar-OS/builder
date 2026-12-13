@@ -33,7 +33,7 @@ class CMake(BuildSystem):
             "CMAKE_RANLIB": toolchain.ranlib,
             "CMAKE_STRIP": toolchain.strip,
             "CMAKE_SYSROOT": sysroot,
-            "CMAKE_FINX_ROOT_PATH": sysroot,
+            "CMAKE_FIND_ROOT_PATH": sysroot,
             "CMAKE_FIND_ROOT_PATH_MODE_PACKAGE": "ONLY",
         }
 

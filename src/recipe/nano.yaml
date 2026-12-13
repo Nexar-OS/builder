@@ -3,20 +3,12 @@ homepage: https://nano-editor.org/
 license: GPL-3.0-or-later
 description: Enhanced command-line text editor based on Pico
 
-version: "9.2"
+version: "9.3"
 
 version_source:
-  type: nested
-  
-  parent:
-    type: web
-    url: https://www.nano-editor.org/dist/
-    regex: v(?P<version>[0-9])/
-  
-  child:
-    type: web
-    url: https://www.nano-editor.org/dist/v{version}/
-    regex: nano-(?P<version>[0-9][A-Za-z0-9._+-]*)\.tar\.xz
+  type: web
+  url: ${mirror.gnu}/nano/
+  regex: nano-(?P<version>[0-9][A-Za-z0-9._+-]*)\.tar\.xz
 
 dependencies:
   required:
@@ -30,8 +22,8 @@ dependencies:
 sources:
   - type: tarball
     name: nano
-    url: https://www.nano-editor.org/dist/v9/nano-${version}.tar.xz
-    md5hash: 9bb0f37945afa964d16bffd9e4da3106
+    url: ${mirror.gnu}/nano/nano-${version}.tar.xz
+    md5hash: 855760d4e27b81a5f5d0fc28717ee8f1
 
 build:
   method: OUT_OF_SOURCE

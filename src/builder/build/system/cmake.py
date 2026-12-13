@@ -13,7 +13,14 @@ class CMake(BuildSystem):
     _toolchain_file: Path | None = None
 
     def _is_crossbuild(self, recipe: BuildRecipe) -> bool:
-        return recipe.ctx.build_machine.triple != recipe.ctx.target_machine.triple
+        from builder.recipe import BuildRole
+        return (
+            recipe.ctx.build_machine.triple != recipe.ctx.target_machine.triple
+            and recipe.build_role not in (
+                BuildRole.HOST,
+                BuildRole.TOOLCHAIN,
+            )
+        )
 
     def _generate_toolchain_file(self, recipe: BuildRecipe, toolchain: Toolchain, build_dir: Path) -> Path:
         sysroot = str(recipe.ctx.toolchain_sysroot)
@@ -27,6 +34,7 @@ class CMake(BuildSystem):
             "CMAKE_STRIP": toolchain.strip,
             "CMAKE_SYSROOT": sysroot,
             "CMAKE_FINX_ROOT_PATH": sysroot,
+            "CMAKE_FIND_ROOT_PATH_MODE_PACKAGE": "ONLY",
         }
 
         lines = []

@@ -27,30 +27,39 @@ class CMake(BuildSystem):
         settings = {
             "CMAKE_SYSTEM_NAME": "Linux",
             "CMAKE_SYSTEM_PROCESSOR": toolchain.target.triple.split("-")[0],
+            
             "CMAKE_C_COMPILER": toolchain.cc,
             "CMAKE_CXX_COMPILER": toolchain.cxx,
             "CMAKE_AR": toolchain.ar,
             "CMAKE_RANLIB": toolchain.ranlib,
             "CMAKE_STRIP": toolchain.strip,
+            
             "CMAKE_SYSROOT": sysroot,
             "CMAKE_FIND_ROOT_PATH": sysroot,
+
+            # Programs must run on the build machine.
+            "CMAKE_FIND_ROOT_PATH_MODE_PROGRAM": "NEVER",
+            
+            # Libraries, headers and packages must come from target.
+            "CMAKE_FIND_ROOT_PATH_MODE_LIBRARY": "ONLY",
+            "CMAKE_FIND_ROOT_PATH_MODE_INCLUDE": "ONLY",
             "CMAKE_FIND_ROOT_PATH_MODE_PACKAGE": "ONLY",
+
+            # Avoid accidentally finding packages from CMake's user registry.
+            "CMAKE_FIND_USE_PACKAGE_REGISTRY": "FALSE",
+            "CMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY": "FALSE",
         }
 
+        # Generate lines
         lines = []
         for key, value in settings.items():
             value = str(value).replace("\\", "\\\\").replace('"', '\\"')
             lines.append(f"set({key} \"{value}\")")
         
-        lines.extend([
-            "",
-            'set(CMAKE_PREFIX_PATH "/usr")',
-            "",
-        ])
-
+        # Write to file
         toolchain_file = build_dir / "toolchain.cmake"
         toolchain_file.write_text(
-            "\n".join(lines),
+            "\n".join(lines) + "\n",
             encoding="utf-8"
         )
 

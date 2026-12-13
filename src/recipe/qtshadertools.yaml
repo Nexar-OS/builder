@@ -1,0 +1,47 @@
+name: qtshadertools
+homepage: https://github.com/qt/qtshadertools/
+license:
+  - LGPL-3.0-only
+  - GPL-3.0-only
+  - GPL-2.0-only
+description: Qt shader development tools and runtime support for Qt Quick shader pipelines.
+
+version: v6.12.1
+
+version_source:
+  type: github
+  repo: qt/qtshadertools
+  identifier: tags
+  note_filter: ''
+
+dependencies:
+  required:
+    - qtbase
+
+  build:
+    - qtbase
+  
+  host:
+    - qtbase
+    - qtshadertools
+
+sources:
+  - type: tarball
+    name: qtshadertools
+    url: https://github.com/qt/qtshadertools/archive/refs/tags/${version}.tar.gz
+    md5hash: fb30d6f1108dc12704b96f84c74fb9ad
+
+build:
+  method: OUT_OF_SOURCE
+
+  build_system:
+    type: cmake
+
+    config_args:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DCMAKE_INSTALL_PREFIX=/usr
+      - -DBUILD_SHARED_LIBS=ON
+      - -DBUILD_TESTING=OFF
+      - -DCMAKE_PREFIX_PATH=${sysroot}/usr
+      - -DQT_HOST_PATH=${host_tools}/usr
+      - -DQT_FORCE_BUILD_TOOLS=ON

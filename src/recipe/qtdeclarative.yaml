@@ -21,10 +21,12 @@ dependencies:
 
   build:
     - qtbase
+    - qtshadertools
   
   host:
     - qtbase
     - qtdeclarative
+    - qtshadertools
 
 sources:
   - type: tarball
@@ -43,5 +45,7 @@ build:
       - -DCMAKE_INSTALL_PREFIX=/usr
       - -DBUILD_SHARED_LIBS=ON
       - -DBUILD_TESTING=OFF
-      - -DCMAKE_PREFIX_PATH=${sysroot}/usr
-      - -DQT_HOST_PATH=${host_tools}/usr
+      - -DQT_FORCE_BUILD_TOOLS=ON
+      - $when:
+          condition: ${role} != HOST
+          then: -DQT_HOST_PATH=${host_tools}/usr

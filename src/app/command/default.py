@@ -1,3 +1,4 @@
+from typing import Literal
 from pathlib import Path
 from dataclasses import dataclass
 

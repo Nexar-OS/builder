@@ -6,3 +6,9 @@ from .loader import (
 )
 
 from .schema import *
+
+from .conditions import (
+    resolve_conditions,
+    evaluate_condition,
+    _is_conditional,
+)

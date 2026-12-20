@@ -50,29 +50,13 @@ build:
     LD_LIBRARY_PATH: ${host_tools}/usr/lib:${host_tools}/usr/lib64
 
   build_system:
-    type: custom
+    type: autotools
 
-    configure: |
-      cd "$BUILD"
-    
-      echo "$LD_LIBRARY_PATH"
+    config_args:
+      - --prefix=/usr
+      - --enable-shared
+      - --with-ensurepip=install
 
-      CONFIG_ARGS="
-        --prefix=/usr
-        --enable-shared
-        --with-ensurepip=install
-      "
-
-      # When building for HOST, don't use --with-build-python3
-      if [ "$ROLE" != "HOST" ]; then
-        CONFIG_ARGS="$CONFIG_ARGS --with-build-python=${host_tools}/usr/bin/python3"
-      fi
-
-      "$SOURCE/configure" $CONFIG_ARGS
-    
-    build: |
-      make -j${num_jobs}
-    
-    install: |
-      cd "$BUILD"
-      make DESTDIR="$DESTDIR" install
+      - $when:
+          condition: ${role} != HOST
+          then: --with-build-python=${host_tools}/usr/bin/python3

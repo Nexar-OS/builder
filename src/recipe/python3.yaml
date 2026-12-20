@@ -48,6 +48,8 @@ build:
 
   env:
     LD_LIBRARY_PATH: ${host_tools}/usr/lib:${host_tools}/usr/lib64
+    ac_cv_file__dev_ptmx: "yes"
+    ac_cv_file__dev_ptc: "yes"
 
   build_system:
     type: autotools

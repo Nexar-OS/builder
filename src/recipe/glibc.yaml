@@ -30,10 +30,10 @@ build:
     configure: |
       cd "$BUILD"
 
-      export CC="${CC}"
+      export CC="$CC"
       export BUILD_CC=gcc
-      export AR="${AR}"
-      export RANLIB="${RANLIB}"
+      export AR="$AR"
+      export RANLIB="$RANLIB"
       export CFLAGS="-O2"
       export CPPFLAGS=""
       export libc_cv_slibdir=/usr/lib

@@ -3,7 +3,7 @@ from typing import TypeVar, Any
 from pathlib import Path
 
 from builder.recipe.parsing.schema import *
-from builder.recipe.parsing import resolve_conditions
+from builder.recipe.parsing.conditions import resolve_conditions
 from builder.recipe import GenericRecipe, BuildRole, BuildMethod, RecipeMetadata
 from builder.utils.data import (
     load_yaml,

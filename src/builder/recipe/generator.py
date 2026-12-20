@@ -1,11 +1,11 @@
 from typing import Literal, Any
 import re
-from builder.recipe.schema import *
+from builder.recipe.parsing.schema import *
 from builder.build import BuildContext
 from builder.version.source import gitlab
 from builder.version import Version
 from builder.recipe.recipe import GenericRecipe, BuildRole, BuildMethod
-from builder.recipe.loader import load_recipe_from_schema, load_version_source_from_schema
+from builder.recipe.parsing.loader import load_recipe_from_schema, load_version_source_from_schema
 from builder.utils.download import url_file_to_md5
 from builder.utils.logger import debug, warn
 
@@ -559,5 +559,5 @@ class RecipeGenerator():
         Returns:
             str: The yaml code.
         """
-        from .loader import recipe_schema_to_yaml
+        from .parsing.loader import recipe_schema_to_yaml
         return recipe_schema_to_yaml(self.schema)

@@ -4,7 +4,7 @@ from .recipe import (
     BuildRole,
 )
 from builder.build import BuildContext
-from .loader import load_recipe
+from .parsing.loader import load_recipe
 from builder.utils.logger import warn, debug
 
 class RecipeNotFoundError(RuntimeError):

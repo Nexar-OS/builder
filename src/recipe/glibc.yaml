@@ -34,7 +34,7 @@ build:
       export BUILD_CC=gcc
       export AR="$AR"
       export RANLIB="$RANLIB"
-      export CFLAGS="-O2"
+      export CFLAGS="-O2 -fPIC"
       export CPPFLAGS=""
       export libc_cv_slibdir=/usr/lib
 

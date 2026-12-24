@@ -21,10 +21,14 @@ dependencies:
     - libxml2
     - xkeyboard-config
     - wayland-protocols
+    - libxcb
 
   build:
     - libxml2
     - wayland-protocols
+    - icu
+    - libstdc++
+    - libxcb
   
   host:
     - wayland-scanner
@@ -35,15 +39,14 @@ build:
   build_system:
     type: meson
 
-    # The wrapper would remove the sysroot from a variable
-    # where it is needed.
-    use_pkgconf_wrapper: false
+    use_pkgconf_wrapper: true
 
     additional_binaries:
       - wayland-scanner='${host_tools}/usr/bin/wayland-scanner'
 
     config_args:
       - --prefix=/usr
-      - -Denable-x11=false
+      - -Denable-x11=true
       - -Denable-wayland=true
       - -Denable-docs=false
+      - -Dc_link_args=-lstdc++

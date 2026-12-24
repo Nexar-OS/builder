@@ -1,0 +1,69 @@
+name: quickshell
+homepage: https://github.com/quickshell-mirror/quickshell/
+license:
+  - LGPL-3.0-or-later
+  - GPL-3.0-or-later
+description: Flexible toolkit for making desktop shells with QtQuick
+
+version: v0.3.2
+
+version_source:
+  type: github
+  repo: quickshell-mirror/quickshell
+
+dependencies:
+  build:
+    - qtbase
+    - qtdeclarative
+    - qtshadertools
+    - spirv-tools
+    - cli11
+    - libdrm
+    - wayland
+    - wayland-protocols
+    - wayland-scanner
+    - vulkan
+    - jemalloc
+    - polkit
+    - pipewire
+    - linux-pam
+
+  host:
+    - wayland-scanner
+    - wayland-protocols
+    - qtdeclarative
+    - qtshadertools
+  
+  required:
+    - qtbase
+    - qtdeclarative
+    - qtsvg
+    - libdrm
+    - wayland
+    - wayland-protocols
+    - pipewire
+    - polkit
+    - glib
+    - jemalloc
+
+sources:
+  - type: tarball
+    name: quickshell
+    url: https://github.com/quickshell-mirror/quickshell/archive/refs/tags/${version}.tar.gz
+    md5hash: b109cf634856915ea8bed8ef6d8f549b
+
+build:
+  method: OUT_OF_SOURCE
+
+  build_system:
+    type: cmake
+    generator: Ninja
+
+    config_args:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DCMAKE_INSTALL_PREFIX=/usr
+      - -DBUILD_SHARED_LIBS=ON
+      - -DBUILD_TESTING=OFF
+      - -DINSTALL_QML_PREFIX=lib/qt6/qml
+      - -DDISTRIBUTOR="Nexar-OS"
+      - -DCRASH_HANDLER=OFF

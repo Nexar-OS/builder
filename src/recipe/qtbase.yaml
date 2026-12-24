@@ -42,6 +42,7 @@ dependencies:
     - libb2
     - pcre2
     - libinput
+    - vulkan
   
   optional:
     - cups
@@ -74,7 +75,17 @@ dependencies:
     - pcre2
     - libinput
     - cups
-
+    - vulkan
+    - xcb-proto
+    - xcb-util
+    - xcb-util-image
+    - xcb-util-wm
+    - xcb-util-keysyms
+    - xcb-util-renderutil
+    - xcb-util-cursor
+  
+  host:
+    - qtbase
 
 sources:
   - type: tarball
@@ -85,20 +96,19 @@ sources:
 build:
   method: OUT_OF_SOURCE
 
-  prepare: |
-    cd "$BUILD"
-    
-    "$SOURCE/configure" \
-      -prefix /usr \
-      -release \
-      -shared \
-      -opensource \
-      -confirm-license \
-      -nomake examples \
-      -nomake tests \
-      -icu \
-      -no-feature-gssapi \
-      -no-feature-system-textmarkdownreader
-
   build_system:
     type: cmake
+
+    config_args:
+      - -DCMAKE_BUILD_TYPE=Release
+      - -DCMAKE_INSTALL_PREFIX=/usr
+      - -DBUILD_SHARED_LIBS=ON
+      - -DQT_BUILD_EXAMPLES=OFF
+      - -DQT_BUILD_TEST=OFF
+      - -DINPUT_icu=ON
+      - -DINPUT_xcb=ON
+      - -DFEATURE_gssapi=OFF
+      - -DFEATURE_system_textmarkdownreader=OFF
+      - $when:
+          condition: ${role} != HOST
+          then: -DQT_HOST_PATH=${host_tools}/usr

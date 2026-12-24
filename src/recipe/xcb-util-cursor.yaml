@@ -1,0 +1,36 @@
+name: xcb-util-cursor
+homepage: https://xcb.freedesktop.org/dist/
+license:
+  - X11
+description: Provides the XCB cursor library
+
+version: 0.1.6
+
+version_source:
+  type: web
+  url: https://xcb.freedesktop.org/dist/
+  regex: xcb\-util\-cursor\-(?P<version>[0-9][A-Za-z0-9._+-]*)\.tar\.gz
+
+dependencies:
+  required:
+    - libxcb
+
+  build:
+    - libxcb
+
+sources:
+  - type: tarball
+    name: xcb-util-cursor
+    url: https://xcb.freedesktop.org/dist/xcb-util-cursor-${version}.tar.gz
+    md5hash: a90edda7b86839e466a487c887be896a
+
+build:
+  method: OUT_OF_SOURCE
+
+  build_system:
+    type: autotools
+
+    config_args:
+      - --prefix=/usr
+      - --enable-shared
+      - --disable-static

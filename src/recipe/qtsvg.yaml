@@ -41,4 +41,6 @@ build:
       - -DCMAKE_INSTALL_PREFIX=/usr
       - -DBUILD_SHARED_LIBS=ON
       - -DBUILD_TESTING=OFF
-      - -DQT_HOST_PATH=${host_tools}/usr
+      - $when:
+          condition: ${role} != HOST
+          then: -DQT_HOST_PATH=${host_tools}/usr

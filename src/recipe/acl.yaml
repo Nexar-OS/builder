@@ -1,0 +1,37 @@
+name: acl
+homepage: https://download-mirror.savannah.gnu.org/releases/acl/
+license:
+  - LGPL-2.1-or-later
+  - LGPL-2.0-or-later
+description: Commands for Manipulating POSIX Access Control Lists
+
+version: 2.4.0
+
+dependencies:
+  required:
+    - attr
+    - glibc
+  
+  build:
+    - attr
+
+version_source:
+  type: web
+  url: https://download-mirror.savannah.gnu.org/releases/acl/
+  regex: acl\-(?P<version>[0-9][A-Za-z0-9._+-]*)\.tar\.xz
+
+sources:
+  - type: tarball
+    name: acl
+    url: https://download-mirror.savannah.gnu.org/releases/acl/acl-${version}.tar.xz
+    md5hash: e289f370161698a96f50b2a3fdadf411
+
+build:
+  method: IN_SOURCE
+
+  build_system:
+    type: autotools
+
+    config_args:
+      - --prefix=/usr
+      - --disable-static

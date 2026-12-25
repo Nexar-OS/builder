@@ -297,18 +297,13 @@ class Environment:
         variables["HOST_TOOLS_PREFIX"] = str(prefix)
         variables["PKG_CONFIG_SYSROOT_DIR"] = str(prefix)
         variables["PKG_CONFIG"] = str(pkgconfig.HOST_WRAPPER(ctx))
+        variables["PKGCONFIG"] = variables["PKG_CONFIG"]
 
         # Host-side runtime lookup, when needed, may use staged host
         # libraries.
-        host_rpath = os.pathsep.join(
+        variables["LD_LIBRARY_PATH"] = os.pathsep.join(
             str(path) for path in
             _library_dirs(prefix, ctx.build_machine.triple)
-        )
-
-        variables["LD_LIBRARY_PATH"] = host_rpath
-        variables["LDFLAGS"] = (
-            f"-L{host_rpath.replace(os.pathsep, ' -L')} "
-            f"-Wl,-rpath,{host_rpath}"
         )
 
         return cls(

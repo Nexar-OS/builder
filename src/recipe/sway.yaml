@@ -26,6 +26,7 @@ dependencies:
     - gdk-pixbuf
     - llvm
     - fontconfig
+    - libedit
 
   optional:
     - bash-completion

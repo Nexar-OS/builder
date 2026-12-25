@@ -237,6 +237,12 @@ class Stage:
         recipes = sorted(recipes, key=lambda r: r.name != "rootfs")
 
         for recipe in recipes:
+            if recipe.build_role not in (
+                BuildRole.TARGET,
+                # BuildRole.SYSROOT,
+            ):
+                continue
+
             self._export_recipe(recipe, out, copy)
         
         return self

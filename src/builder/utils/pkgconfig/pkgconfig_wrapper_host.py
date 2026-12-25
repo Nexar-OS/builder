@@ -27,20 +27,22 @@ with tempfile.TemporaryDirectory() as dir:
     overlay = Path(dir) / "host-tools"
     overlay.mkdir()
 
-    # Copy host_tools .pc files and relocate their installation prefix
+    # Copy host_tools .pc files
     for pc_file in host_usr.rglob("*.pc"):
         relative = pc_file.relative_to(host_prefix)
         output = overlay / relative
 
         output.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(pc_file, output)
 
-        lines = pc_file.read_text().splitlines()
-        with output.open("w") as f:
-            for line in lines:
-                if line.startswith("prefix="):
-                    f.write(f"prefix={host_usr}\n")
-                else:
-                    f.write(f"{line}\n")
+        # !! Rewriting prefixes was too hacky and caused new issues in systemd !!
+        # lines = pc_file.read_text().splitlines()
+        # with output.open("w") as f:
+        #     for line in lines:
+        #         if line.startswith("prefix="):
+        #             f.write(f"prefix={host_usr}\n")
+        #         else:
+        #             f.write(f"{line}\n")
     
     # Collect relocated HOST pkg-config dirs.
     host_pc_dirs = []

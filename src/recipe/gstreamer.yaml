@@ -40,7 +40,6 @@ build:
 
   build_system:
     type: meson
-    use_pkgconf_wrapper: false
 
     config_args:
       - --prefix=/usr

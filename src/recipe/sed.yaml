@@ -13,9 +13,11 @@ version_source:
 dependencies:
   required:
     - glibc
+    - acl
   
   build:
     - gettext
+    - acl
   
 sources:
   - type: tarball

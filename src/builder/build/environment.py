@@ -295,6 +295,7 @@ class Environment:
         # Employ a pkg-config wrapper to search both host_tools
         # and native machine pkg-config database directories.
         variables["HOST_TOOLS_PREFIX"] = str(prefix)
+        variables["PKG_CONFIG_SYSROOT_DIR"] = str(prefix)
         variables["PKG_CONFIG"] = str(pkgconfig.HOST_WRAPPER(ctx))
 
         # Host-side runtime lookup, when needed, may use staged host

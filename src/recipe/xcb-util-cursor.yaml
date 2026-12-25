@@ -27,6 +27,10 @@ sources:
 build:
   method: OUT_OF_SOURCE
 
+  prepare: |
+    cd "$SOURCE"
+    autoreconf -fi
+
   build_system:
     type: autotools
 

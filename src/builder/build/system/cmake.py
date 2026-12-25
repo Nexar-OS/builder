@@ -43,7 +43,7 @@ class CMake(BuildSystem):
             # Libraries, headers and packages must come from target.
             "CMAKE_FIND_ROOT_PATH_MODE_LIBRARY": "ONLY",
             "CMAKE_FIND_ROOT_PATH_MODE_INCLUDE": "ONLY",
-            "CMAKE_FIND_ROOT_PATH_MODE_PACKAGE": "BOTH",
+            "CMAKE_FIND_ROOT_PATH_MODE_PACKAGE": "ONLY",
 
             # Avoid accidentally finding packages from CMake's user registry.
             "CMAKE_FIND_USE_PACKAGE_REGISTRY": "FALSE",

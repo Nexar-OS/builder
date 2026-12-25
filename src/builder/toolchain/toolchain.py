@@ -147,6 +147,7 @@ class Toolchain(ABC):
             "MAKEFLAGS": " ".join(self.makeflags),
 
             "PKG_CONFIG": self.pkg_config,
+            "PKGCONFIG": self.pkg_config,
             "PKG_CONFIG_SYSROOT_DIR": f"{self.sysroot}",
             "PKG_CONFIG_LIBDIR": self.pkg_config_libdir,
         }

@@ -39,6 +39,7 @@ class EnvironmentProfile(StrEnum):
 # into another one.
 _PKG_CONFIG_VARIABLES = (
     "PKG_CONFIG",
+    "PKGCONFIG",
     "PKG_CONFIG_SYSROOT_DIR",
     "PKG_CONFIG_LIBDIR",
 )

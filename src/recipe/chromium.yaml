@@ -179,6 +179,9 @@ build:
         cp -a --parents -- "$file" "$APPDIR"
       done < "$BUILD/chromium-runtime-deps"
 
+      # Install icudtl.dat
+      install -Dm644 "$OUT/icudtl.dat" "$APPDIR/icudtl.dat"
+
       # Install launcher
       mkdir -p "$DESTDIR/usr/bin"
 

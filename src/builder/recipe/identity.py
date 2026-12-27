@@ -12,6 +12,8 @@ if TYPE_CHECKING:
         BuildRecipe,
     )
 
+    from .output import BuildOutput
+
 @dataclass(frozen=True, slots=True)
 class BuildIdentity():
     """
@@ -21,6 +23,7 @@ class BuildIdentity():
     name: str
     version: str
     role: "BuildRole"
+    output: "BuildOutput"
     build_info: dict[str, str]
 
     @classmethod
@@ -46,6 +49,7 @@ class BuildIdentity():
             name=recipe.metadata.name,
             version=recipe.metadata.version,
             role=recipe.build_role,
+            output=recipe.build_output,
             build_info={
                 "build_dir": str(recipe.ctx.build_dir),
                 "build_arch": recipe.ctx.build_machine.arch,
@@ -146,6 +150,11 @@ class IdentityRegistry():
 
         if not metadata:
             return False
+
+        # If a valid snapshot of a previous build output exists
+        # no rebuild is needed.
+        if identity.output.exists:
+            return True
         
         return metadata.get("fingerprint") == identity.fingerprint      
 

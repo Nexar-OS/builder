@@ -67,6 +67,7 @@ class BuildOutput():
     def package_path(self) -> Path:
         return (
             self.recipe.ctx.output_dir /
+            self.recipe.target.triple /
             self.recipe.identity.target_type /
             self.recipe.identity.name /
             self.recipe.identity.version /

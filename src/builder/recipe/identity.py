@@ -115,6 +115,7 @@ class IdentityRegistry():
         """
         parent = (
             self.metadata_dir /
+            identity.target.triple /
             identity.target_type /
             identity.name /
             identity.version

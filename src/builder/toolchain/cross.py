@@ -44,7 +44,7 @@ def validate_toolchain(
         f"{triple}-ld",
         f"{triple}-ar",
     ]:
-        binary = toolchain_dir / "bin" / tool
+        binary = toolchain_dir / "usr" / "bin" / tool
 
         if not binary.is_file() or not os.access(binary, os.X_OK):
             debug(f" | Couldn't find binary: {binary}")
@@ -60,7 +60,7 @@ def validate_toolchain(
             debug(f" | Couldn't find sysroot path: {path}")
             return False
     
-    gcc = str(toolchain_dir / "bin" / f"{triple}-gcc")
+    gcc = str(toolchain_dir / "usr" / "bin" / f"{triple}-gcc")
     result = subprocess.run(
         [ gcc, "-dumpmachine" ],
         capture_output=True,
@@ -92,7 +92,7 @@ def validate_toolchain(
         return False
     
     # Verify C++ frontend
-    gxx = toolchain_dir / "bin" / f"{triple}-g++"
+    gxx = toolchain_dir / "usr" / "bin" / f"{triple}-g++"
 
     result = subprocess.run(
         [ gxx, "--version" ],

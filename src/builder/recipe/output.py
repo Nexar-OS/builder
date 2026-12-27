@@ -109,7 +109,7 @@ class BuildOutput():
             BuildRole.TOOLCHAIN,
         )
     
-    def pack(self, output_path: Path | None = None) -> None:
+    def pack(self, output_path: Path | None = None) -> bool:
         """Package the build output into a snapshot in a selected location.
 
         Args:
@@ -121,31 +121,33 @@ class BuildOutput():
         # No dest dir set
         if not destdir:
             self.recipe.logger.info(f"Cannot pack a recipe that has no destdir ({self.recipe})")
-            return
+            return False
 
         # Destdir doesn't exist
         if not destdir.is_dir():
             self.recipe.logger.info(f"Cannot pack a recipe with no existing destdir ({self.recipe})")
-            return
+            return False
         
         # Destdir is empty
         # We don't need to make a snapshot of no data
         if not any(destdir.iterdir()):
             self.recipe.logger.info(f"Cannot pack a recipe with empty destdir ({self.recipe})")
-            return
+            return False
 
         # Recipe needs a rebuild
         # No need to make a snapshot of an outdated output
         if self.recipe.needs_rebuild:
             self.recipe.logger.info(f"Cannot pack a recipe that is marked to need a rebuild ({self.recipe})")
-            return
+            return False
 
         # Create snapshot tarball
         output_path.parent.mkdir(exist_ok=True, parents=True)
         with tarfile.open(output_path, "w:gz", compresslevel=PACKAGE_COMPRESSION_LEVEL) as tar:
             tar.add(destdir, arcname=".")
+        
+        return True
     
-    def _unpack(self, dest: Path, package: Path | None = None, exclude_extensions: set[str] | None = None) -> None:
+    def _unpack(self, dest: Path, package: Path | None = None, exclude_extensions: set[str] | None = None) -> bool:
         """Unpack a build output into a selected destination directory.
 
         Args:
@@ -158,7 +160,7 @@ class BuildOutput():
         
         if not package or not package.is_file():
             self.recipe.logger.info(f"Cannot unpack a recipe with no valid snapshot ({self.recipe})")
-            return
+            return False
 
         dest.mkdir(exist_ok=True, parents=True)
 
@@ -170,6 +172,8 @@ class BuildOutput():
             ]
 
             tar.extractall(dest, members=members, filter="data")
+        
+        return True
     
     def delete(self) -> None:
         """
@@ -182,7 +186,7 @@ class BuildOutput():
         
         self.package_path.unlink(missing_ok=True)
 
-    def ensure_packed(self) -> None:
+    def ensure_packed(self) -> bool:
         """
         Ensure the build output was packed.
         If not, pack it.
@@ -190,9 +194,9 @@ class BuildOutput():
 
         # Already packed
         if self.exists:
-            return
+            return False
         
-        self.pack(
+        return self.pack(
             output_path=self.package_path
         )
 

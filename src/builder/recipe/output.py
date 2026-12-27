@@ -59,11 +59,7 @@ class BuildOutput():
     by a `BuildRecipe`s build sequence.
     """
 
-    def __init__(self, recipe: "BuildRecipe", skip_pack: bool = False):
-        self.recipe = recipe
-
-        if not self.exists and not skip_pack:
-            self.pack()
+    recipe: "BuildRecipe"
 
     @property
     def package_path(self) -> Path:

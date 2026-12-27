@@ -9,6 +9,8 @@ if TYPE_CHECKING:
         BuildRole
     )
 
+from builder.utils.file import rmtree
+
 from dataclasses import dataclass
 
 from enum import StrEnum, auto
@@ -169,6 +171,31 @@ class BuildOutput():
 
             tar.extractall(dest, members=members, filter="data")
     
+    def delete(self) -> None:
+        """
+        Completely deletes the packaged build output.
+        """
+
+        # Package doesn't exist
+        if not self.package_path.exists():
+            return
+        
+        rmtree(self.package_path)
+
+    def ensure_packed(self) -> None:
+        """
+        Ensure the build output was packed.
+        If not, pack it.
+        """
+
+        # Already packed
+        if self.exists:
+            return
+        
+        self.pack(
+            output_path=self.package_path
+        )
+
     def install_to(self, dest: Path) -> None:
         """Install the build output into a selected destination.
 

@@ -174,23 +174,13 @@ class Stage:
         dir.mkdir(exist_ok=True, parents=True)
         return dir
 
-    def _export_recipe(self, recipe: BuildRecipe, stage_dir: Path, copy: bool = False) -> None:
+    def _export_recipe(self, recipe: BuildRecipe, stage_dir: Path) -> None:
         """
         Exports a specific recipe to the target stage.
         """
         info(f"Exporting recipe '{recipe.name}' to '{str(stage_dir)}'")
-
-        path = recipe._dest_dir
         
-        if not path:
-            warn(f"Failed to export recipe '{recipe.name}': No install path.")
-            return
-
-        merge_trees(
-            path,
-            stage_dir,
-            copy=copy
-        )
+        recipe.build_output.install_to(stage_dir)
     
     @classmethod
     def for_recipe(cls, ctx: BuildContext, recipe: str, max_workers: int | None = None, **kwargs) -> "Stage":
@@ -214,7 +204,7 @@ class Stage:
             **kwargs
         )
 
-    def export(self, copy: bool = True) -> "Stage":
+    def export(self) -> "Stage":
         """
         Exports all recipes of this stage into a shared stage-dir.
         """
@@ -243,7 +233,7 @@ class Stage:
             ):
                 continue
 
-            self._export_recipe(recipe, out, copy)
+            self._export_recipe(recipe, out)
         
         return self
 

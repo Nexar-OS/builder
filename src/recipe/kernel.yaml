@@ -88,6 +88,9 @@ build:
         CROSS_COMPILE=${target.triple}- \
         modules_install INSTALL_MOD_PATH="$DESTDIR"
       
+      rm -f "$DESTDIR/lib/modules/${version}/build"
+      rm -f "$DESTDIR/lib/modules/${version}/source"
+
       mkdir -p "$DESTDIR"/boot/
 
       cp ${target.kernel_image.src} "$DESTDIR"/boot/${target.kernel_image.filename}-${version}

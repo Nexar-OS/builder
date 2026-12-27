@@ -28,6 +28,7 @@ class BuildContext:
         build_dir (Path): The directory where recipes will be build in.
         staging_dir (Path): The directory where the final output stages will be placed in.
         metadata_dir (Path): The directory where recipe metadata files will be stored.
+        output_dir (Path): Directory to put build snapshots into.
 
         build_machine (MachineSpec): The "host-machine" on which the building will be executed.
         target_machine (MachineSpec): The targeted architecture the final build should run on.
@@ -62,7 +63,7 @@ class BuildContext:
 
     @cached_property
     def build_registry(self) -> "IdentityRegistry":
-        return _identity_registry(self.metadata_dir)
+        return _identity_registry(self.output_dir)
 
     @cached_property
     def sysroot_registry(self) -> "IdentityRegistry":

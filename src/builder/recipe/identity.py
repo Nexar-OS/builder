@@ -109,8 +109,15 @@ class IdentityRegistry():
         """
         Return a unique metadata-file to record the passed built identity.
         """
-        self.metadata_dir.mkdir(exist_ok=True, parents=True)
-        return self.metadata_dir / f"{identity.name}.{identity.target_type}.json"
+        parent = (
+            self.metadata_dir /
+            identity.target_type /
+            identity.name /
+            identity.version
+        )
+        parent.mkdir(exist_ok=True, parents=True)
+
+        return parent / "identity.json"
 
     def record(self, identity: BuildIdentity) -> None:
         """Record a recipe identity into its metadata file.

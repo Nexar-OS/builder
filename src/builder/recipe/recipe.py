@@ -236,6 +236,15 @@ class BuildRecipe(ABC):
         """
         return BuildIdentity.create(self)
 
+    @property
+    def build_output(self) -> BuildOutput:
+        """
+        Returns a wrapper around the build output of the recipe.
+        """
+        return BuildOutput(
+            recipe=self
+        )
+
     def _resolve_sources(self, source_dir: Path, build_dir: Path):
         """
         Resolve and install all configured sources into the working source directory.
@@ -370,7 +379,7 @@ class BuildRecipe(ABC):
 
         return default
 
-    def _install_build(self, output: BuildOutput) -> None:
+    def _install_build(self) -> None:
         """Install the build output of a recipe into its correct destination.
 
         Args:
@@ -381,7 +390,7 @@ class BuildRecipe(ABC):
         if not dest:
             return
         
-        output.install(dest)
+        self.build_output.install(dest)
 
     def build(self, force_rebuild: bool = False, toolchain: "Toolchain | None" = None) -> BuildOutput:
         """
@@ -458,14 +467,10 @@ class BuildRecipe(ABC):
 
         else:
             self.logger.info(f"Skipping build for recipe '{self}' (Up to date).")
-        
-        output = BuildOutput(self)
 
-        self._install_build(
-            output=output
-        )
+        self._install_build()
         
-        return output
+        return self.build_output
 
     def patch(self, ctx: BuildContext, source_dir: Path) -> None:
         """

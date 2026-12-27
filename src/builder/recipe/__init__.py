@@ -32,3 +32,8 @@ from .identity import (
     BuildIdentity,
     IdentityRegistry
 )
+
+from .output import (
+    BuildOutput,
+    InstallationDestination
+)

@@ -45,6 +45,7 @@ class BuildContext:
     build_dir: Path
     staging_dir: Path
     metadata_dir: Path
+    output_dir: Path
 
     build_machine: MachineSpec
     target_machine: MachineSpec

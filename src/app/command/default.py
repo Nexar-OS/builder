@@ -127,6 +127,7 @@ class DefaultArguments(CLICommand):
                 staging_dir=self.staging_dir.resolve(),
                 metadata_dir=self.build_dir.resolve() / ".metadata",
                 build_machine=detect_machine(),
+                output_dir=self.build_dir.resolve() / "out",
                 target_machine=target,
                 toolchain=NativeToolchain.get(),
                 toolchain_dir=self.toolchain_dir.resolve() / "binaries",

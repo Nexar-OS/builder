@@ -9,8 +9,6 @@ if TYPE_CHECKING:
         BuildRole
     )
 
-from builder.utils.file import rmtree
-
 from dataclasses import dataclass
 
 from enum import StrEnum, auto

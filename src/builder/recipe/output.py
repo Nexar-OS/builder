@@ -200,14 +200,14 @@ class BuildOutput():
             output_path=self.package_path
         )
 
-    def install_to(self, dest: Path) -> None:
+    def install_to(self, dest: Path) -> bool:
         """Install the build output into a selected destination.
 
         Args:
             dest (Path): Directory to place build output into.
         """
 
-        self._unpack(
+        return self._unpack(
             dest=dest,
             package=self.package_path,
             exclude_extensions={
@@ -215,7 +215,7 @@ class BuildOutput():
             }
         )
     
-    def install(self, dest: InstallationDestination) -> None:
+    def install(self, dest: InstallationDestination) -> bool:
         """Install the build output into a destination type.
 
         Args:
@@ -227,14 +227,16 @@ class BuildOutput():
         match dest:
             case InstallationDestination.TOOLCHAIN_SYSROOT:
                 if ctx.sysroot_registry.is_valid(identity):
-                    return
+                    return False
 
                 self.install_to(ctx.toolchain_sysroot)
                 ctx.sysroot_registry.record(identity)
             
             case InstallationDestination.TOOLCHAIN_HOST_TOOLS:
                 if ctx.host_tools_registry.is_valid(identity):
-                    return
+                    return False
 
                 self.install_to(ctx.toolchain_host_tools)
                 ctx.host_tools_registry.record(identity)
+        
+        return True

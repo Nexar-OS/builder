@@ -180,7 +180,7 @@ class BuildOutput():
         if not self.package_path.exists():
             return
         
-        rmtree(self.package_path)
+        self.package_path.unlink(missing_ok=True)
 
     def ensure_packed(self) -> None:
         """

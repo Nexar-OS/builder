@@ -171,7 +171,7 @@ class BuildOutput():
                 if Path(member.name).suffix not in exclude_extensions
             ]
 
-            tar.extractall(dest, members=members, filter="data")
+            tar.extractall(dest, members=members, filter="fully_trusted")
         
         return True
     

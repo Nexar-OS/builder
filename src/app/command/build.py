@@ -119,4 +119,4 @@ class BuildCommand(CLICommand):
         stage.build()
 
         if self.export:
-            stage.export(copy=True)
+            stage.export()

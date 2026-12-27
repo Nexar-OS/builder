@@ -125,7 +125,6 @@ class DefaultArguments(CLICommand):
                 ]),
                 build_dir=self.build_dir.resolve(),
                 staging_dir=self.staging_dir.resolve(),
-                metadata_dir=self.build_dir.resolve() / ".metadata",
                 build_machine=detect_machine(),
                 output_dir=self.build_dir.resolve() / "out",
                 target_machine=target,

@@ -27,7 +27,6 @@ class BuildContext:
         registry (RecipeRegistry): The recipe registry to load recipes from.
         build_dir (Path): The directory where recipes will be build in.
         staging_dir (Path): The directory where the final output stages will be placed in.
-        metadata_dir (Path): The directory where recipe metadata files will be stored.
         output_dir (Path): Directory to put build snapshots into.
 
         build_machine (MachineSpec): The "host-machine" on which the building will be executed.
@@ -45,7 +44,6 @@ class BuildContext:
 
     build_dir: Path
     staging_dir: Path
-    metadata_dir: Path
     output_dir: Path
 
     build_machine: MachineSpec

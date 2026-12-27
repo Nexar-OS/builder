@@ -29,6 +29,11 @@ class InstallationDestination(StrEnum):
     Build Ouput will be installed into host tools directory.
     """
 
+    TOOLCHAIN_BINARIES = auto()
+    """
+    Build Output will be installed into toolchain binaries directory.
+    """
+
     @classmethod
     def from_role(cls, role: "BuildRole") -> "InstallationDestination | None":
         """Generate the `InstallationDestination` from a build role
@@ -39,6 +44,7 @@ class InstallationDestination(StrEnum):
         Mapping:
             HOST -> TOOLCHAIN_HOST_TOOLS
             SYSROOT -> TOOLCHAIN_SYSROOT
+            TOOLCHAIN -> TOOLCHAIN_BINARIES
 
         Returns:
             InstallationDestination | None: The matching `InstallationDestination` or None if no matching one was found.
@@ -48,6 +54,7 @@ class InstallationDestination(StrEnum):
         mapping = {
             BuildRole.HOST: InstallationDestination.TOOLCHAIN_HOST_TOOLS,
             BuildRole.SYSROOT: InstallationDestination.TOOLCHAIN_SYSROOT,
+            BuildRole.TOOLCHAIN: InstallationDestination.TOOLCHAIN_BINARIES,
         }
 
         return mapping.get(role, None)
@@ -239,5 +246,8 @@ class BuildOutput():
 
                 self.install_to(ctx.toolchain_host_tools)
                 ctx.host_tools_registry.record(identity)
+            
+            case InstallationDestination.TOOLCHAIN_BINARIES:
+                self.install_to(ctx.toolchain_dir)
         
         return True

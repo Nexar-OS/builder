@@ -194,7 +194,7 @@ class BuildRecipe(ABC):
                 if self.build_method != BuildMethod.IN_SOURCE
                 else str(build_dir)
             ),
-            "DESTDIR": str(self._dest_dir),
+            "DESTDIR": str(self._dest_dir) if self._dest_dir else "",
             "ROLE": str(self.build_role.name.upper()),
             "NAME": str(self.name),
             "VERSION": str(self.metadata.version)
@@ -296,33 +296,14 @@ class BuildRecipe(ABC):
         """
         Return the directory where the build should be installed.
 
-        Path is determined by the build role, this recipe was constructed with:
-
-        ``BuildRole.TOOLCHAIN``: None (toolchain components use '--prefix')
-        ``BuildRole.SYSROOT``: $ctx.cross_toolchain_sysroot
-        ``BuildRole.TARGET``: $work_dir/rootfs
-
         Args:
             ctx (BuildContext): Context used for the build.
 
         Returns:
             Path: The path for the final build to be installed into.
         """
-        dir = None
-        match self.build_role:
-            case BuildRole.TOOLCHAIN:
-                dir = None
-
-            case BuildRole.SYSROOT | BuildRole.TARGET | BuildRole.HOST:
-                dir = self.work_dir / "rootfs"
-
-            case _:
-                raise NotImplementedError(
-                    f"Build role not supported: '{self.build_role}'"
-                )
-        
-        if dir:
-            dir.mkdir(exist_ok=True, parents=True)
+        dir = self.work_dir / "rootfs"
+        dir.mkdir(exist_ok=True, parents=True)
 
         return dir
 

@@ -14,7 +14,12 @@ from builder.build.context import BuildContext
 from builder.build import (
     Shell,
     Environment,
-    EnvironmentProfile
+    EnvironmentProfile,
+)
+
+from builder.recipe.output import (
+    BuildOutput,
+    InstallationDestination,
 )
 
 if TYPE_CHECKING:
@@ -321,34 +326,6 @@ class BuildRecipe(ABC):
         """
         return []
 
-    def _install(self, dest: Path, delete_after_copy: bool = False) -> None:
-        """
-        Copy the build output into a destination directory.
-
-        No checks of the recipe being actually built
-        are performed!
-
-        Args:
-            dest (Path): The destination path to copy into.
-            delete_after_copy (bool, optional): If ``True``, deletes the rootfs. Defaults to False.
-        """
-        source = self._dest_dir
-
-        if not source:
-            return
-        
-        if not source.is_dir():
-            return
-        
-        merge_trees(
-            source=source,
-            dest=dest,
-            copy=not delete_after_copy,
-            skip_extensions=[
-                "la"
-            ]
-        )
-
     @property
     def needs_rebuild(self) -> bool:
         """Determine whether this recipe needs to be (re)built.
@@ -393,7 +370,20 @@ class BuildRecipe(ABC):
 
         return default
 
-    def build(self, force_rebuild: bool = False, toolchain: "Toolchain | None" = None) -> None:
+    def _install_build(self, output: BuildOutput) -> None:
+        """Install the build output of a recipe into its correct destination.
+
+        Args:
+            output (BuildOutput): The build output to install
+        """
+        dest = InstallationDestination.from_role(self.build_role)
+
+        if not dest:
+            return
+        
+        output.install(dest)
+
+    def build(self, force_rebuild: bool = False, toolchain: "Toolchain | None" = None) -> BuildOutput:
         """
         Executes the complete build lifecycle of the recipe.
 
@@ -468,22 +458,14 @@ class BuildRecipe(ABC):
 
         else:
             self.logger.info(f"Skipping build for recipe '{self}' (Up to date).")
-
-        # Install to sysroot
-        if (
-            self.build_role == BuildRole.SYSROOT
-            and self.ctx.sysroot_registry.is_invalid(self.identity)
-        ):
-            self._install(self.ctx.toolchain_sysroot)
-            self.ctx.sysroot_registry.record(self.identity)
         
-        # Install into host-tools
-        if (
-            self.build_role == BuildRole.HOST
-            and self.ctx.host_tools_registry.is_invalid(self.identity)
-        ):
-            self._install(self.ctx.toolchain_host_tools)
-            self.ctx.host_tools_registry.record(self.identity)
+        output = BuildOutput(self)
+
+        self._install_build(
+            output=output
+        )
+        
+        return output
 
     def patch(self, ctx: BuildContext, source_dir: Path) -> None:
         """

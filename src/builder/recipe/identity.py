@@ -14,6 +14,8 @@ if TYPE_CHECKING:
 
     from .output import BuildOutput
 
+    from builder.build import MachineSpec
+
 @dataclass(frozen=True, slots=True)
 class BuildIdentity():
     """
@@ -23,6 +25,7 @@ class BuildIdentity():
     name: str
     version: str
     role: "BuildRole"
+    target: "MachineSpec"
     output: "BuildOutput"
     build_info: dict[str, str]
 
@@ -49,6 +52,7 @@ class BuildIdentity():
             name=recipe.metadata.name,
             version=recipe.metadata.version,
             role=recipe.build_role,
+            target=recipe.target,
             output=recipe.build_output,
             build_info={
                 "build_dir": str(recipe.ctx.build_dir),

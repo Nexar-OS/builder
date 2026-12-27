@@ -465,9 +465,16 @@ class BuildRecipe(ABC):
 
             self.ctx.build_registry.record(self.identity)
 
+            # Ensure the build output will be packed freshly
+            self.build_output.delete()
+            
         else:
             self.logger.info(f"Skipping build for recipe '{self}' (Up to date).")
 
+        # Ensure the output is saved
+        self.build_output.ensure_packed()
+
+        # Install the build output
         self._install_build()
         
         return self.build_output

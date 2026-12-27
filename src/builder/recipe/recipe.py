@@ -395,6 +395,23 @@ class BuildRecipe(ABC):
         
         self.build_output.install(dest)
 
+    def _clear_rootfs(self) -> None:
+        """
+        Removes the destination directory.
+        """
+
+        destdir = self._dest_dir
+        
+        if not destdir:
+            return
+        
+        if not destdir.is_dir():
+            return
+        
+        rmtree(destdir)
+        
+
+
     def build(self, force_rebuild: bool = False, toolchain: "Toolchain | None" = None) -> BuildOutput:
         """
         Executes the complete build lifecycle of the recipe.
@@ -425,12 +442,7 @@ class BuildRecipe(ABC):
                 rmtree(build_dir)
 
             # Clean target root
-            if (
-                dest_dir
-                and dest_dir.is_dir()
-                and self.build_role != BuildRole.HOST
-            ):
-                rmtree(dest_dir)
+            self._clear_rootfs()
 
             build_dir.mkdir(exist_ok=True, parents=True)
             source_dir.mkdir(exist_ok=True, parents=True)
@@ -479,6 +491,9 @@ class BuildRecipe(ABC):
 
         # Install the build output
         self._install_build()
+
+        # rootfs can be removed since build ouput was already packaged.
+        self._clear_rootfs()
         
         return self.build_output
 

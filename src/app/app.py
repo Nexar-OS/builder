@@ -35,7 +35,8 @@ def build_parser() -> ArgumentParser:
         parent=subparsers,
         commands=[
             CheckCommand,
-            CreateRecipeCommand
+            CreateRecipeCommand,
+            InvalidateCommand,
         ]
     )
 

@@ -204,6 +204,7 @@ class Environment:
 
     @classmethod
     def native(cls,
+               ctx: "BuildContext",
                *,
                inherit: bool = True) -> "Environment":
         """Construct an environment for native build-machine commands.
@@ -249,6 +250,13 @@ class Environment:
             for variable, tool in native_tools.items()
         })
 
+        # Add toolchain binaries to path
+        current_path = variables.get("PATH", "")
+        variables["PATH"] = os.pathsep.join([
+            str(ctx.toolchain_dir / "usr/bin"),
+            *current_path.split(os.pathsep)
+        ])
+
         return cls(
             profile=EnvironmentProfile.NATIVE,
             variables=variables,
@@ -266,7 +274,7 @@ class Environment:
         package metadata rather than target sysroot metadata to prevent
         cross-compilation issues.
         """
-        variables = cls.native(inherit=inherit).as_dict()
+        variables = cls.native(ctx=ctx, inherit=inherit).as_dict()
 
         prefix = Path(ctx.toolchain_host_tools)
         host_bin = prefix / "usr" / "bin"
@@ -455,7 +463,7 @@ class Environment:
         """
         match profile:
             case EnvironmentProfile.NATIVE:
-                return cls.native(inherit=inherit)
+                return cls.native(ctx=ctx, inherit=inherit)
             
             case EnvironmentProfile.HOST_TOOLS:
                 return cls.host_tools(

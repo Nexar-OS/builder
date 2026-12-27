@@ -283,7 +283,10 @@ class BuildRecipe(ABC):
             Path: Absolute path where the build takes place
         """
 
-        work_dir = self.ctx.build_dir / "recipe" / (self.name + "-" + self.metadata.version) / self.identity.target_type
+        version = self.metadata.version
+        version = version.replace("/", "_")
+
+        work_dir = self.ctx.build_dir / "recipe" / (self.name + "-" + version) / self.identity.target_type
         work_dir.mkdir(exist_ok=True, parents=True)
 
         return work_dir.resolve()

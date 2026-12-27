@@ -16,3 +16,6 @@ rm -f build/build.log
 
 echo " | Deleting toolchain."
 rm -rf build/toolchain/
+
+echo " | Deleting pkg-config-wrapper."
+rm -rf build/pkg-config-wrapper

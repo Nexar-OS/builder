@@ -284,9 +284,9 @@ class BuildRecipe(ABC):
         """
 
         version = self.metadata.version
-        version = version.replace("/", "_")
+        version = version.replace("/", "-")
 
-        work_dir = self.ctx.build_dir / "recipe" / (self.name + "-" + version) / self.identity.target_type
+        work_dir = self.ctx.build_dir / "recipe" / (self.name + "_" + version) / self.identity.target_type
         work_dir.mkdir(exist_ok=True, parents=True)
 
         return work_dir.resolve()

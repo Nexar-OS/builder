@@ -52,6 +52,8 @@ class InstallationDestination(StrEnum):
 
         return mapping.get(role, None)
 
+PACKAGE_COMPRESSION_LEVEL = 2
+
 @dataclass
 class BuildOutput():
     """
@@ -140,7 +142,7 @@ class BuildOutput():
 
         # Create snapshot tarball
         output_path.parent.mkdir(exist_ok=True, parents=True)
-        with tarfile.open(output_path, "w:gz") as tar:
+        with tarfile.open(output_path, "w:gz", compresslevel=PACKAGE_COMPRESSION_LEVEL) as tar:
             tar.add(destdir, arcname=".")
     
     def _unpack(self, dest: Path, package: Path | None = None, exclude_extensions: set[str] | None = None) -> None:

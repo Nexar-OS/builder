@@ -261,7 +261,7 @@ class CrossToolchain(Toolchain):
         super().__init__(
             name="cross",
             target=ctx.target_machine,
-            prefix=ctx.toolchain_dir,
+            prefix=ctx.toolchain_dir / "usr",
             sysroot=ctx.toolchain_sysroot,
             num_jobs=ctx.num_jobs,
         )
